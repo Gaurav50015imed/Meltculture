@@ -17,6 +17,15 @@ const makePublicPreviewURL = (() => {
   }
 })()
 
+// GitHub Pages static build (`pnpm build:pages`, see scripts/build-static.mjs). GitHub Pages can
+// only serve static files, so it cannot run Payload or the Razorpay API routes - those routes are
+// moved out of src/app for this build only (and restored immediately after) and the storefront
+// falls back to a WhatsApp enquiry instead (see src/lib/site-mode.ts). The normal `pnpm build`
+// (STATIC_EXPORT unset) is untouched: full Payload + Razorpay, `output: 'standalone'`.
+const STATIC_EXPORT = process.env.STATIC_EXPORT === 'true'
+// Repo name for https://<user>.github.io/<repo>/ - override with GHPAGES_BASE_PATH if the repo is renamed.
+const BASE_PATH = STATIC_EXPORT ? (process.env.GHPAGES_BASE_PATH ?? '/Meltculture') : ''
+
 const nextConfig: NextConfig = {
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
@@ -30,19 +39,30 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(dirname),
   },
-  output: 'standalone',
-  // Friendly aliases for the app's own route names (/shop, /flora-fauna, /spooky-goth)
-  async redirects() {
-    return [
-      { source: '/shop-all', destination: '/shop', permanent: true },
-      { source: '/flora-and-fauna', destination: '/flora-fauna', permanent: true },
-      { source: '/spooky-and-goth', destination: '/spooky-goth', permanent: true },
-    ]
-  },
-  images: {
-    loader: 'custom',
-    loaderFile: './figma-image-loader.ts',
-  },
+  ...(STATIC_EXPORT
+    ? {
+        // `output: 'export'` cannot be combined with redirects()/rewrites() or a custom image
+        // loader server, so those are only set for the normal full-stack build below.
+        output: 'export' as const,
+        basePath: BASE_PATH,
+        trailingSlash: true,
+        images: { unoptimized: true },
+      }
+    : {
+        output: 'standalone' as const,
+        // Friendly aliases for the app's own route names (/shop, /flora-fauna, /spooky-goth)
+        async redirects() {
+          return [
+            { source: '/shop-all', destination: '/shop', permanent: true },
+            { source: '/flora-and-fauna', destination: '/flora-fauna', permanent: true },
+            { source: '/spooky-and-goth', destination: '/spooky-goth', permanent: true },
+          ]
+        },
+        images: {
+          loader: 'custom',
+          loaderFile: './figma-image-loader.ts',
+        },
+      }),
   // Don't block publishing or preview deploys on errors if the emitted JS is valid
   typescript: {
     ignoreBuildErrors: true,
@@ -81,6 +101,11 @@ const nextConfig: NextConfig = {
     FIGMA_CONTENT_API_CONTENT_SYSTEM_ID: process.env.FIGMA_CONTENT_API_CONTENT_SYSTEM_ID,
     FIGMA_CONTENT_API_URL: process.env.FIGMA_CONTENT_API_URL,
     FIGMA_OAUTH_CLIENT_ID: process.env.FIGMA_OAUTH_CLIENT_ID,
+    // Read by src/lib/site-mode.ts. Both are empty/false for the normal build, so the storefront
+    // behaves exactly as before unless STATIC_EXPORT=true (the GitHub Pages build) set them.
+    NEXT_PUBLIC_BASE_PATH: BASE_PATH,
+    NEXT_PUBLIC_STATIC_EXPORT: String(STATIC_EXPORT),
+    NEXT_PUBLIC_PRICES_CONFIRMED: String(process.env.PRICES_CONFIRMED === 'true'),
   },
 }
 

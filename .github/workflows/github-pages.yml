@@ -1,0 +1,82 @@
+name: Deploy storefront to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure GitHub Pages URL
+        env:
+          GHPAGES_BASE_PATH: ${{ vars.GHPAGES_BASE_PATH }}
+          GHPAGES_ROOT_PATH: ${{ vars.GHPAGES_ROOT_PATH }}
+          FIGMA_PUBLIC_URL: ${{ vars.FIGMA_PUBLIC_URL }}
+        run: |
+          OWNER="${GITHUB_REPOSITORY%%/*}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+
+          if [[ "${GHPAGES_ROOT_PATH,,}" == "true" ]]; then
+            BASE_PATH=""
+          elif [[ -n "$GHPAGES_BASE_PATH" ]]; then
+            BASE_PATH="${GHPAGES_BASE_PATH%/}"
+            if [[ "$BASE_PATH" != /* ]]; then BASE_PATH="/$BASE_PATH"; fi
+            if [[ "$BASE_PATH" == "/" ]]; then BASE_PATH=""; fi
+          elif [[ "$REPO" == "$OWNER.github.io" ]]; then
+            BASE_PATH=""
+          else
+            BASE_PATH="/$REPO"
+          fi
+
+          SITE_URL="${FIGMA_PUBLIC_URL:-https://${OWNER}.github.io${BASE_PATH}}"
+          echo "GHPAGES_BASE_PATH=$BASE_PATH" >> "$GITHUB_ENV"
+          echo "FIGMA_PUBLIC_URL=${SITE_URL%/}" >> "$GITHUB_ENV"
+          echo "Building for ${SITE_URL%/} (base path: ${BASE_PATH:-/})"
+
+      - name: Check product images are real files (not Git LFS pointers)
+        continue-on-error: true
+        run: pnpm check:assets
+
+      - name: Build static export
+        run: pnpm build:pages
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

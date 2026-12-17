@@ -2,8 +2,9 @@
 // Usage: pnpm check:assets   (exits 1 if any pointer is found)
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const dir = new URL('../public/assets', import.meta.url).pathname
+const dir = fileURLToPath(new URL('../public/assets', import.meta.url))
 const pointers = []
 for (const name of readdirSync(dir)) {
   const file = join(dir, name)

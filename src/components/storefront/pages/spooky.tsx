@@ -1,4 +1,6 @@
-const assetPathPrefix = "/assets";
+import { withBasePath } from "@/lib/site-mode";
+
+const assetPathPrefix = withBasePath("/assets");
 const imgSpookyGothOriginalCollectionPhotograph = `${assetPathPrefix}/d4aa9a64bebe6365.png`;
 const imgPumpkinDuoCandleBowlIndividualProductImagePlaceholder = `${assetPathPrefix}/cdb8095e9720f05a.png`;
 const imgTheGhostCandleBowlIndividualProductImagePlaceholder = `${assetPathPrefix}/159c7115eb7b3bdf.png`;
@@ -343,7 +345,7 @@ export default function SpookyGothCollection() {
           </div>
         </div>
         <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[22px] not-italic relative shrink-0 text-[#5f726a] text-[14px] w-[1312px]" data-node-id="1:16125">
-          See something you love? We’ll discuss colours, quantities, price and availability before you confirm anything.
+          Prices are shown on each piece. Add a favourite to your bag to start checkout.
         </p>
       </div>
       <div className="[word-break:break-word] bg-[#d8ab9f] content-stretch flex flex-col gap-[24px] items-start overflow-clip px-[64px] py-[32px] relative shrink-0 text-[#2a453d] w-full" data-node-id="1:16126" data-name="Little details">

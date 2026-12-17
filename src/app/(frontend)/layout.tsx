@@ -14,6 +14,11 @@ const description =
   makeSiteSettings.description ??
   "Built with Next.js, Payload CMS, and Tailwind CSS"
 const favicon = makeSiteSettings.icons?.icon ?? "/favicon.svg"
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+const faviconURL =
+  basePath && favicon.startsWith("/") && !favicon.startsWith("//")
+    ? `${basePath}${favicon}`
+    : favicon
 const socialImage = makeSiteSettings.openGraph?.image
 const googleAnalyticsId = sanitizeHtmlAttribute(
   makeSiteSettings.analytics?.googleAnalyticsId,
@@ -29,7 +34,7 @@ export const metadata: Metadata = {
     makeSiteSettings.robots?.index === false
       ? { follow: false, index: false }
       : undefined,
-  icons: favicon ? { icon: favicon } : undefined,
+  icons: faviconURL ? { icon: faviconURL } : undefined,
   openGraph: {
     title,
     description,

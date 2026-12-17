@@ -8,6 +8,7 @@
 export type Product = { id: string; name: string; priceInr: number; image?: string; aliases?: string[] }
 
 export const MAX_QTY = 20
+export const CATALOG_PRICES_CONFIRMED = process.env.NEXT_PUBLIC_PRICES_CONFIRMED === 'true'
 
 export const catalog: Product[] = [
   { id: 'baked-unbothered', name: 'Baked & Unbothered', priceInr: 899, image: '/assets/cf6cc025696d5ea4.png' },
@@ -42,8 +43,21 @@ for (const p of catalog) for (const n of [p.name, ...(p.aliases ?? [])]) byName.
 const byId = new Map(catalog.map((p) => [p.id, p]))
 
 export const findProduct = (name?: string) => (name ? byName.get(norm(name)) : undefined)
+export function findProductInText(...values: Array<string | undefined>): Product | undefined {
+  const text = norm(values.filter(Boolean).join(' '))
+  if (!text) return undefined
+
+  return [...catalog]
+    .sort((a, b) => b.name.length - a.name.length)
+    .find((product) => [product.name, ...(product.aliases ?? [])].some((name) => {
+      const normalizedName = norm(name)
+      return text.includes(normalizedName)
+    }))
+}
 export const findById = (id: string) => byId.get(id)
 export const formatInr = (n: number) => `₹${n.toLocaleString('en-IN')}`
+export const formatCatalogPrice = (n: number) =>
+  `${formatInr(n)}${CATALOG_PRICES_CONFIRMED ? '' : ' · Preview'}`
 
 export type PricedLine = { productId: string; name: string; unitPrice: number; quantity: number; lineTotal: number }
 

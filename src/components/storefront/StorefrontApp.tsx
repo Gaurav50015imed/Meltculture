@@ -4,8 +4,9 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import SmallScreenExperience, { type SmallRoute } from "./SmallScreenExperience";
 import BagCheckout from "./BagCheckout";
 import { bag, openBag } from "./bag";
-import { findProduct, formatInr, type Product } from "@/lib/catalog";
+import { findProduct, findProductInText, formatCatalogPrice, type Product } from "@/lib/catalog";
 import { WHATSAPP_PHONE } from "@/lib/contact";
+import { stripBasePath, withBasePath } from "@/lib/site-mode";
 
 const Home = lazy(() => import("./pages/home"));
 const Shop = lazy(() => import("./pages/shop"));
@@ -49,7 +50,8 @@ const destinations: Record<string, Route> = {
 };
 
 function normalisePath(path: string): Route {
-  const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;
+  const stripped = stripBasePath(path);
+  const clean = stripped.length > 1 ? stripped.replace(/\/+$/, "") : stripped;
   return clean in pages ? (clean as Route) : "/";
 }
 
@@ -73,6 +75,7 @@ function LoadingSkeleton() {
 
 function App({ initialRoute }: { initialRoute: Route }) {
   const [route, setRoute] = useState<Route>(initialRoute);
+  const [clientReady, setClientReady] = useState(false);
   const [zoomedImage, setZoomedImage] = useState<{ src: string; alt: string }>();
   const [productDetails, setProductDetails] = useState<ProductDetails>();
   const [feedback, setFeedback] = useState<Feedback>();
@@ -82,12 +85,16 @@ function App({ initialRoute }: { initialRoute: Route }) {
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const Page = pages[route].component;
 
+  useEffect(() => {
+    setClientReady(true);
+  }, []);
+
   const navigate = (next: Route) => {
     if (next === route) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    window.history.pushState({}, "", next);
+    window.history.pushState({}, "", withBasePath(next));
     setRoute(next);
     window.scrollTo(0, 0);
     window.requestAnimationFrame(() => mainRef.current?.focus());
@@ -175,6 +182,7 @@ function App({ initialRoute }: { initialRoute: Route }) {
   }, [modalOpen]);
 
   useEffect(() => {
+    if (!clientReady || useSmallExperience) return;
     let revealObserver: IntersectionObserver | undefined;
     let animationFrame = 0;
     let cancelled = false;
@@ -258,6 +266,32 @@ function App({ initialRoute }: { initialRoute: Route }) {
           imageControl.dataset.productImageControl = "true";
           imageControl.setAttribute("aria-label", `View larger image of ${label || "product"}`);
           if (!image.alt) image.alt = label || "Melt Culture handcrafted candle";
+        }
+      });
+      cards.forEach((card) => {
+        const product = productFromCard(card);
+        if (!product) return;
+
+        const priceNodes = Array.from(card.querySelectorAll<HTMLElement>("p")).filter((node) =>
+          /₹\s*0(?:\.00)?|price on request|enquire for price|product details to be added/i.test(
+            node.textContent || "",
+          ),
+        );
+        const priceNode = priceNodes[0] || document.createElement("p");
+        priceNode.classList.add("mc-card-price");
+        priceNode.dataset.mcPrice = product.id;
+        priceNode.textContent = formatCatalogPrice(product.priceInr);
+        priceNodes.slice(1).forEach((node) => node.remove());
+
+        if (!priceNode.isConnected) {
+          const details = card.querySelector<HTMLElement>(
+            '[data-name*="Name and price"], [data-name*="About the piece"], [data-name*="Details"]',
+          );
+          const actions = details?.querySelector<HTMLElement>(
+            '[data-name*="actions" i], [data-name*="CTA" i]',
+          );
+          if (actions) details?.insertBefore(priceNode, actions);
+          else details?.append(priceNode);
         }
       });
       cards.forEach((card) => {
@@ -374,7 +408,7 @@ function App({ initialRoute }: { initialRoute: Route }) {
         ?.querySelectorAll<HTMLElement>(".mc-interactive, [data-product-image-control]")
         .forEach((element) => element.removeEventListener("keydown", handleGeneratedActivation));
     };
-  }, [route]);
+  }, [clientReady, route, useSmallExperience]);
 
   const handleGeneratedActivation = (event: KeyboardEvent) => {
     if (event.key !== "Enter" && event.key !== " ") return;
@@ -394,9 +428,8 @@ function App({ initialRoute }: { initialRoute: Route }) {
   const openWhatsApp = (product?: string) => {
     const productDetail = product ? `: ${product}` : "";
     const message = encodeURIComponent(`hey i am interested in your product${productDetail}`);
-    const opened = window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${message}`, "_blank");
+    const opened = window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${message}`, "_blank", "noopener,noreferrer");
     if (opened) {
-      opened.opener = null;
       setFeedback({ kind: "success", message: "WhatsApp is opening in a new tab." });
     } else {
       setFeedback({ kind: "error", message: "WhatsApp could not open. Please allow pop-ups and try again." });
@@ -405,12 +438,11 @@ function App({ initialRoute }: { initialRoute: Route }) {
 
   const productFromCard = (card?: HTMLElement | null) => {
     if (!card) return undefined;
-    for (const element of Array.from(card.querySelectorAll<HTMLElement>("*"))) {
-      if (element.children.length) continue;
-      const item = findProduct(element.textContent?.trim());
-      if (item) return item;
-    }
-    return undefined;
+    return findProductInText(
+      card.dataset.name?.split(" · ")[0],
+      card.innerText?.replace(/\s+/g, " ").trim(),
+      card.textContent?.replace(/\s+/g, " ").trim(),
+    );
   };
 
   const addToBag = (item: Product) => {
@@ -516,11 +548,14 @@ function App({ initialRoute }: { initialRoute: Route }) {
         className={useSmallExperience ? "small-viewport" : "design-viewport"}
         onClickCapture={useSmallExperience ? undefined : handleClick}
       >
-        {useSmallExperience ? (
+        {!clientReady ? (
+          <LoadingSkeleton />
+        ) : useSmallExperience ? (
           <SmallScreenExperience
             route={route as SmallRoute}
             onNavigate={(next) => navigate(next as Route)}
             onBuy={buyNow}
+            onOpenBag={openBag}
             onDetails={(product) => setProductDetails(product)}
           />
         ) : (
@@ -532,7 +567,7 @@ function App({ initialRoute }: { initialRoute: Route }) {
         )}
       </main>
 
-      <button className="floating-whatsapp-cta" type="button" onClick={() => openWhatsApp()} aria-label="Order through WhatsApp">
+      <button className="floating-whatsapp-cta" type="button" onClick={() => openWhatsApp()} aria-label="Ask about a custom order on WhatsApp">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <path d="M16.03 3.2A12.68 12.68 0 0 0 5.1 22.3L3.3 28.8l6.68-1.75A12.66 12.66 0 1 0 16.03 3.2Zm0 22.98c-2.03 0-4.02-.55-5.75-1.58l-.41-.24-3.96 1.04 1.06-3.86-.27-.4a10.32 10.32 0 1 1 9.33 5.04Zm5.66-7.73c-.31-.16-1.84-.91-2.13-1.01-.28-.11-.49-.16-.7.15-.2.31-.8 1.01-.98 1.22-.18.21-.36.23-.67.08-.31-.16-1.31-.48-2.5-1.54a9.35 9.35 0 0 1-1.73-2.15c-.18-.31-.02-.48.14-.63.14-.14.31-.36.46-.54.16-.18.21-.31.31-.52.11-.2.06-.39-.02-.54-.08-.16-.7-1.69-.96-2.31-.25-.61-.51-.52-.7-.53h-.59c-.2 0-.54.08-.82.39-.28.31-1.08 1.06-1.08 2.58s1.11 2.99 1.26 3.2c.16.21 2.18 3.33 5.28 4.67.74.32 1.31.51 1.76.65.74.23 1.41.2 1.94.12.59-.09 1.84-.75 2.1-1.48.26-.73.26-1.36.18-1.49-.08-.13-.28-.21-.59-.36Z" />
         </svg>
@@ -562,7 +597,7 @@ function App({ initialRoute }: { initialRoute: Route }) {
             <p>{zoomedImage.alt}</p>
             {zoomItem && (
               <button type="button" className="mc-dialog-action" onClick={() => addToBag(zoomItem)}>
-                Add to Bag · {formatInr(zoomItem.priceInr)}
+                Add to Bag · {formatCatalogPrice(zoomItem.priceInr)}
               </button>
             )}
           </div>
@@ -594,19 +629,21 @@ function App({ initialRoute }: { initialRoute: Route }) {
               {productDetails.description && <p>{productDetails.description}</p>}
               {dialogItem && (
                 <>
-                  <p className="mc-dialog-price">{formatInr(dialogItem.priceInr)}</p>
+                  <p className="mc-dialog-price">{formatCatalogPrice(dialogItem.priceInr)}</p>
                   <button type="button" className="mc-dialog-action" onClick={() => addToBag(dialogItem)}>
                     Add to Bag
                   </button>
                 </>
               )}
-              <button
-                type="button"
-                className={dialogItem ? "mc-dialog-action mc-dialog-action--ghost" : "mc-dialog-action"}
-                onClick={() => openWhatsApp(productDetails.name)}
-              >
-                Buy on WhatsApp ↗
-              </button>
+              {!dialogItem && (
+                <button
+                  type="button"
+                  className="mc-dialog-action"
+                  onClick={() => openWhatsApp(productDetails.name)}
+                >
+                  Ask about a custom order ↗
+                </button>
+              )}
             </div>
           </article>
         </div>

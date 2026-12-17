@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3000",
-    "build": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload build",
-    "start": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" next start",
+    "build": "payload build",
+    "start": "next start",
     "format": "oxfmt",
-    "generate:importmap": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload generate:importmap",
-    "generate:types": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload generate:types",
-    "payload": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload",
-    "check:assets": "node scripts/check-assets.mjs"
+    "generate:importmap": "payload generate:importmap",
+    "generate:types": "payload generate:types",
+    "payload": "payload",
+    "check:assets": "node scripts/check-assets.mjs",
+    "build:pages": "node scripts/build-static.mjs"
   },
   "dependencies": {
     "@payloadcms/db-sqlite": "4.0.0-beta.12",

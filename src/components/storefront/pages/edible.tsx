@@ -1,4 +1,6 @@
-const assetPathPrefix = "/assets";
+import { withBasePath } from "@/lib/site-mode";
+
+const assetPathPrefix = withBasePath("/assets");
 const imgEdibleIllusionsOriginalCollectionPhotograph = `${assetPathPrefix}/d98161170ea9af5f.png`;
 const imgBiscuitCupDuoOriginalProductPhotography = `${assetPathPrefix}/0b6d3fc7aa9d13b6.png`;
 const imgMixedBerryBowlOriginalProductPhotography = `${assetPathPrefix}/955038f57b059f74.png`;
@@ -339,7 +341,7 @@ export default function EdibleIllusionsCollection() {
           </div>
         </div>
         <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[22px] not-italic relative shrink-0 text-[#5f726a] text-[14px] w-[1312px]" data-node-id="1:14956">
-          See something you love? We’ll discuss colours, quantities, price and availability before you confirm anything.
+          Prices are shown on each piece. Add a favourite to your bag to start checkout.
         </p>
       </div>
       <div className="[word-break:break-word] bg-[#fce9cf] content-stretch flex flex-col gap-[24px] items-start overflow-clip px-[64px] py-[32px] relative shrink-0 text-[#2a453d] w-full" data-node-id="1:14957" data-name="Little details">

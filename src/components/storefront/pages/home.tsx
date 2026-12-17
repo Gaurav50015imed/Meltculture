@@ -1,4 +1,6 @@
-const assetPathPrefix = "/assets";
+import { withBasePath } from "@/lib/site-mode";
+
+const assetPathPrefix = withBasePath("/assets");
 const imgEditorialLineArtIllustrationOfACuriousCandl91 = `${assetPathPrefix}/ea5134be4a49e3c3.png`;
 const imgLine1 = `${assetPathPrefix}/6eb5e106a67ef094.svg`;
 const imgGingerbreadCreamConceptPreview = `${assetPathPrefix}/cf6cc025696d5ea4.png`;
@@ -1031,16 +1033,16 @@ export default function HomeTheCuriousWorkshop() {
         <div className="bg-[#fff7ef] content-stretch flex flex-col gap-[34px] items-start p-[44px] relative shrink-0 w-full" data-node-id="1:4792" data-name="How to order">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[13px] items-start not-italic relative shrink-0 w-full" data-node-id="1:4793">
             <p className="font-['Inter:Semi_Bold'] font-semibold leading-[1.35] min-w-full relative shrink-0 text-[#a34b42] text-[13px] w-[min-content]" data-node-id="1:4794">
-              NO CHECKOUT MAZE. JUST A CONVERSATION.
+              FIND YOUR FAVOURITE. CHECK OUT SECURELY.
             </p>
             <p
               className="font-['DM_Serif_Display:Regular'] leading-[1.35] min-w-full relative shrink-0 text-[#2a453d] text-[48px] w-[min-content]"
               data-node-id="1:4795"
             >
-              See it. Love it. Enquire.
+              See it. Love it. Take it home.
             </p>
             <p className="font-['Inter:Regular'] font-normal leading-[25px] relative shrink-0 text-[#2a453d] text-[16px] w-[1120px]" data-node-id="1:4796">
-              Find hand-poured candles online without a checkout maze. Enquire on WhatsApp about your favourite soy wax candle, custom colours, gifting quantities and delivery across India.
+              Add your favourite hand-poured candles to your bag and pay securely with Razorpay. For custom colours or gifting quantities, send us a separate enquiry.
             </p>
           </div>
           <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="1:4797">
@@ -1069,7 +1071,7 @@ export default function HomeTheCuriousWorkshop() {
                   Find your thing
                 </p>
                 <p className="font-['Inter:Regular'] font-normal not-italic relative shrink-0 text-[#5f726a] text-[17px] w-full" data-node-id="1:5758">
-                  Browse candles and seasonal scenes. Tap a product for the full story.
+                  Browse the collection and add your favourite piece to the bag.
                 </p>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[15px] items-start leading-[1.35] relative shrink-0 w-[420px]" data-node-id="1:5759">
@@ -1077,10 +1079,10 @@ export default function HomeTheCuriousWorkshop() {
                   02
                 </p>
                 <p className="font-['Space_Grotesk:Bold'] font-bold relative shrink-0 text-[#2a453d] text-[25px] w-full" data-node-id="1:5761">
-                  Make it yours
+                  Add your details
                 </p>
                 <p className="font-['Inter:Regular'] font-normal not-italic relative shrink-0 text-[#5f726a] text-[17px] w-full" data-node-id="1:5762">
-                  Have a colour, occasion or quantity in mind? Tell us what you’re dreaming of.
+                  Enter your delivery details so your order can reach you.
                 </p>
               </div>
               <div className="content-stretch flex flex-col gap-[15px] items-start relative shrink-0 w-[420px]" data-node-id="1:5763">
@@ -1088,14 +1090,14 @@ export default function HomeTheCuriousWorkshop() {
                   03
                 </p>
                 <p className="[word-break:break-word] font-['Space_Grotesk:Bold'] font-bold leading-[1.35] min-w-full relative shrink-0 text-[#2a453d] text-[25px] w-[min-content]" data-node-id="1:5765">
-                  Let’s talk on WhatsApp
+                  Pay securely
                 </p>
                 <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[1.35] min-w-full not-italic relative shrink-0 text-[#5f726a] text-[17px] w-[min-content]" data-node-id="1:5766">
-                  We’ll discuss price, availability and delivery before you confirm anything.
+                  Complete payment with Razorpay. We’ll confirm dispatch and delivery updates by email.
                 </p>
                 <div className="border border-[#2a453d] border-solid content-stretch flex h-[40px] items-center justify-center max-h-[40px] min-h-[40px] overflow-clip px-[20px] py-[10px] relative rounded-[999px] shrink-0" data-node-id="1:5767" data-name="Secondary CTA · Connect on WhatsApp">
                   <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[20px] not-italic relative shrink-0 text-[#2a453d] text-[14px] whitespace-nowrap" data-node-id="1:5768">
-                    Connect on WhatsApp
+                    Ask about a custom order
                   </p>
                 </div>
               </div>

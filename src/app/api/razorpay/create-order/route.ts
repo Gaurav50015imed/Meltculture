@@ -12,7 +12,7 @@ const fail = (error: string, status = 400) => NextResponse.json({ error }, { sta
 export async function POST(req: Request) {
   const keyId = process.env.RAZORPAY_KEY_ID
   const keySecret = process.env.RAZORPAY_KEY_SECRET
-  if (!keyId || !keySecret) return fail('Online payments are not configured yet. Please enquire on WhatsApp.', 503)
+  if (!keyId || !keySecret) return fail('Online payments are not configured yet. Please contact the site owner.', 503)
   // Safety net: never take live money against placeholder catalog prices.
   if (keyId.startsWith('rzp_live_') && process.env.PRICES_CONFIRMED !== 'true') {
     return fail('Live payments are disabled until catalog prices are confirmed (set PRICES_CONFIRMED=true).', 503)

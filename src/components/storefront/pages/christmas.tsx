@@ -1,4 +1,6 @@
-const assetPathPrefix = "/assets";
+import { withBasePath } from "@/lib/site-mode";
+
+const assetPathPrefix = withBasePath("/assets");
 const imgSantasNepoBabySculpturalReindeerCandle = `${assetPathPrefix}/6e79e0113047de30.png`;
 const imgBakedUnbotheredExistingProductPhotograph = `${assetPathPrefix}/cf6cc025696d5ea4.png`;
 const imgForestGossipExistingProductPhotograph = `${assetPathPrefix}/693ff608a1fa66df.png`;

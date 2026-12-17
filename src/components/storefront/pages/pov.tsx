@@ -1,4 +1,6 @@
-const assetPathPrefix = "/assets";
+import { withBasePath } from "@/lib/site-mode";
+
+const assetPathPrefix = withBasePath("/assets");
 const imgOriginalWordmarkHeader = `${assetPathPrefix}/a42b8c969078b231.svg`;
 const imgBotanical = `${assetPathPrefix}/b1f1257b6bed43d4.svg`;
 const imgShelf = `${assetPathPrefix}/e75cb05fe242a903.svg`;
@@ -8240,10 +8242,10 @@ export default function OurPovWonderfullyDifferent() {
             </p>
             <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0 w-[420px]" data-node-id="1:12639" data-name="Enquiry-first shopping note">
               <p className="font-['Space_Grotesk:Bold'] font-bold leading-[28px] relative shrink-0 text-[#2a453d] text-[20px] w-[420px]" data-node-id="1:12640">
-                No checkout maze. pay when got it right!
+                Prices shown. Checkout online.
               </p>
               <p className="font-['Inter:Regular'] font-normal leading-[22px] not-italic relative shrink-0 text-[#5f726a] text-[14px] w-[420px]" data-node-id="1:12641">
-                Choose your favourite. We’ll talk colours, quantities and the little details together.
+                Browse the collection and use the bag to place your order securely.
               </p>
             </div>
           </div>

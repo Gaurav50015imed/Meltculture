@@ -1,4 +1,6 @@
-const assetPathPrefix = "/assets";
+import { withBasePath } from "@/lib/site-mode";
+
+const assetPathPrefix = withBasePath("/assets");
 const imgFloraFaunaOriginalCollectionPhotograph = `${assetPathPrefix}/8c088c39c4b910e1.png`;
 const imgGreenBotanicalCandleBowlIndividualProduct = `${assetPathPrefix}/7d85385abb0b7139.png`;
 const imgVioletBotanicalCandleBowlIndividualProduct = `${assetPathPrefix}/a5aeb77c081bcc7e.png`;
@@ -345,7 +347,7 @@ export default function FloraFaunaCollection() {
           </div>
         </div>
         <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[22px] not-italic relative shrink-0 text-[#5f726a] text-[14px] w-[1312px]" data-node-id="1:13787">
-          See something you love? We’ll discuss colours, quantities, price and availability before you confirm anything.
+          Prices are shown on each piece. Add a favourite to your bag to start checkout.
         </p>
       </div>
       <div className="[word-break:break-word] bg-[#d2f3e2] content-stretch flex flex-col gap-[24px] items-start overflow-clip px-[64px] py-[32px] relative shrink-0 text-[#2a453d] w-full" data-node-id="1:13788" data-name="Little details">

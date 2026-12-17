@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import "./bag.css";
 import { BAG_OPEN_EVENT, bag, useBag } from "./bag";
-import { findById, formatInr, MAX_QTY } from "@/lib/catalog";
-import { WHATSAPP_PHONE } from "@/lib/contact";
+import { findById, formatCatalogPrice, MAX_QTY } from "@/lib/catalog";
+import { STATIC_EXPORT, withBasePath } from "@/lib/site-mode";
 
 type RazorpayResponse = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string };
 type RazorpayInstance = { open(): void; on(event: string, cb: (r: { error?: { description?: string } }) => void): void };
@@ -94,6 +94,10 @@ export default function BagCheckout() {
     const found = validate(form);
     setErrors(found);
     if (Object.keys(found).length) return;
+    if (STATIC_EXPORT) {
+      setMessage("Online payment is unavailable on this static-hosted site. Deploy the storefront to a Node.js host to enable secure Razorpay checkout.");
+      return;
+    }
     setBusy(true);
     try {
       const res = await fetch("/api/razorpay/create-order", {
@@ -207,10 +211,10 @@ export default function BagCheckout() {
                   <ul className="mc-bag-items">
                     {items.map(({ id, quantity, product }) => (
                       <li key={id}>
-                        {product.image ? <img src={product.image} alt="" /> : <span className="mc-bag-thumb" />}
+                        {product.image ? <img src={withBasePath(product.image)} alt="" /> : <span className="mc-bag-thumb" />}
                         <div>
                           <h3>{product.name}</h3>
-                          <p>{formatInr(product.priceInr)}</p>
+                          <p>{formatCatalogPrice(product.priceInr)}</p>
                           <div className="mc-bag-qty">
                             <button type="button" onClick={() => bag.setQuantity(id, quantity - 1)} aria-label={`Fewer ${product.name}`}>−</button>
                             <span aria-live="polite">{quantity}</span>
@@ -227,16 +231,19 @@ export default function BagCheckout() {
 
             {step !== "done" && (
               <footer>
-                <div className="mc-bag-total"><span>Subtotal</span><strong>{formatInr(subtotal)}</strong></div>
-                <p>Shipping across India is confirmed with you after your order.</p>
+                <div className="mc-bag-total"><span>Subtotal</span><strong>{formatCatalogPrice(subtotal)}</strong></div>
+                <p>{STATIC_EXPORT ? "Razorpay needs a server-hosted deployment; GitHub Pages cannot process payments." : "Shipping across India is confirmed with you after your order."}</p>
                 {step === "bag" ? (
                   <>
-                    <button className="mc-dialog-action" type="button" disabled={!items.length} onClick={() => setStep("details")}>Checkout</button>
-                    <a className="mc-bag-wa" href={`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent("hey i am interested in your product" + (items.length ? ": " + items.map((i) => `${i.quantity} × ${i.product.name}`).join(", ") : ""))}`} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp ↗</a>
+                    <button className="mc-dialog-action" type="button" disabled={!items.length || STATIC_EXPORT} onClick={() => setStep("details")}>
+                      {STATIC_EXPORT ? "Online checkout requires server hosting" : "Checkout"}
+                    </button>
                   </>
                 ) : (
                   <>
-                    <button className="mc-dialog-action" type="button" disabled={busy || !items.length} onClick={pay}>{busy ? "Opening Razorpay…" : `Pay ${formatInr(subtotal)} with Razorpay`}</button>
+                    <button className="mc-dialog-action" type="button" disabled={busy || !items.length} onClick={pay}>
+                      {busy ? "Opening Razorpay…" : `Pay ${formatCatalogPrice(subtotal)} with Razorpay`}
+                    </button>
                     <button className="mc-bag-wa" type="button" disabled={busy} onClick={() => { setStep("bag"); setMessage(""); }}>← Back to bag</button>
                   </>
                 )}

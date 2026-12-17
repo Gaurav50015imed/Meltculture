@@ -1,4 +1,6 @@
-const assetPathPrefix = "/assets";
+import { withBasePath } from "@/lib/site-mode";
+
+const assetPathPrefix = withBasePath("/assets");
 const imgLittleBotanicalWorldsPhotograph = `${assetPathPrefix}/8647dfdd53dda9f4.png`;
 const imgLooksLikeDessertAllWaxPhotograph = `${assetPathPrefix}/955038f57b059f74.png`;
 const imgFloraFaunaCollection = `${assetPathPrefix}/8c088c39c4b910e1.png`;
@@ -262,10 +264,10 @@ export default function ShopAllEveryLittleOddity() {
           </div>
           <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0 w-[420px]" data-node-id="1:6856" data-name="Enquiry-first shopping note">
             <p className="font-['Space_Grotesk:Bold'] font-bold leading-[28px] relative shrink-0 text-[#2a453d] text-[20px] w-[420px]" data-node-id="1:6857">
-              No checkout maze. pay when got it right!
+              Prices shown. Checkout online.
             </p>
             <p className="font-['Inter:Regular'] font-normal leading-[22px] not-italic relative shrink-0 text-[#5f726a] text-[14px] w-[420px]" data-node-id="1:6858">
-              Choose your favourite. We’ll talk colours, quantities and the little details together.
+              Add pieces to your bag, enter delivery details and pay securely with Razorpay.
             </p>
           </div>
         </div>

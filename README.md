@@ -1,6 +1,6 @@
 # Melt Culture — Next.js + Payload storefront with Razorpay checkout
 
-The exported Figma Make storefront (design, CSS and copy untouched) plus a shopping bag, shipping form, Razorpay payments (UPI, cards, netbanking, wallets) and an **Orders** collection in the Payload admin.
+The exported Figma Make storefront plus a shopping bag, catalog-driven INR prices, shipping form, Razorpay payments (UPI, cards, netbanking, wallets) and an **Orders** collection in the Payload admin.
 
 ## Quick start (local)
 ```bash
@@ -21,10 +21,12 @@ Requires Node 24+ and pnpm (see `engines` in `package.json`). Open `/admin` once
 | `PRICES_CONFIRMED` | Must be `true` before **live** (`rzp_live_…`) payments are accepted |
 
 ## Razorpay setup
-1. Add Test keys to `.env`, run `pnpm dev`, add a product to the bag, press **Checkout → Pay with Razorpay** and pay with Razorpay's test credentials (see their docs).
+1. Copy `.env.example` to `.env`, set `PAYLOAD_SECRET`, keep `DATABASE_URI=file:./melt-culture.db`, and add Razorpay **Test** keys. Run `pnpm dev`, add a product to the bag, press **Checkout → Pay with Razorpay**, and use Razorpay's test credentials (see their docs).
 2. The server never trusts browser prices: `POST /api/razorpay/create-order` re-prices the cart from `src/lib/catalog.ts`, creates the Razorpay order and saves a `pending` order; `POST /api/razorpay/verify-payment` checks the HMAC-SHA256 signature and marks it `paid` / `failed` (idempotent).
-3. **Replace the placeholder prices** in `src/lib/catalog.ts` with your real prices, then set `PRICES_CONFIRMED=true` and switch to Live keys. The Figma pages still show their original copy (`₹0.00` on some cards); update it in `src/components/storefront/pages/*.tsx` when prices are final.
+3. **Confirm or replace every price** in `src/lib/catalog.ts` before taking real orders. Cards and checkout read from this catalog; the server also recalculates totals from it. The current amounts are starter values, not verified business pricing. Keep `PRICES_CONFIRMED=false` until your prices are final.
 4. Recommended before launch: add a Razorpay webhook (`payment.captured`) so orders are still marked paid if a customer closes the tab right after paying (not included).
+
+Do not put the Razorpay secret in client code or commit `.env`. Only the public key ID is sent to the browser. The prices currently displayed are starter values; confirm each amount and any delivery charge before setting `PRICES_CONFIRMED=true` or accepting live payments.
 
 ## Database and migrations
 - **Dev (`pnpm dev`)**: the schema is pushed automatically.
@@ -40,13 +42,26 @@ pnpm start
 - **Vercel / serverless**: local disk is not persistent, so use a hosted libSQL/Turso database (`DATABASE_URI=libsql://…` + `DATABASE_AUTH_TOKEN`) and configure cloud storage for media.
 - Set the env vars in your host's dashboard, never in the repository.
 
+### GitHub Pages (static storefront)
+The checked-in workflow at `.github/workflows/github-pages.yml` builds and deploys the storefront whenever you push to `main` (or run it manually from the Actions tab).
+
+1. Upload/commit the whole project, including the hidden `.github` folder, to a GitHub repository on the `main` branch.
+2. In the repository, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source.
+3. Open **Actions** and let the `Deploy storefront to GitHub Pages` workflow finish. The workflow detects the repository name and configures the correct project-site path automatically.
+
+For a custom domain or nonstandard Pages URL, add repository Actions variables under **Settings → Secrets and variables → Actions → Variables**:
+- `FIGMA_PUBLIC_URL`: the complete public site URL (for example, `https://shop.example.com`).
+- `GHPAGES_BASE_PATH`: the URL path prefix, normally `/<repository-name>` for a project site.
+- `GHPAGES_ROOT_PATH`: set to `true` when the site is served from the domain root (for example, on a custom domain). This overrides the default project-site prefix.
+
+GitHub Pages only hosts static files: Payload Admin, its API, and Razorpay server endpoints are excluded from this build. Online checkout is deliberately disabled there; it will not redirect buyers to WhatsApp or pretend to take payment. To accept direct payments, deploy the full Next.js app to a Node.js host (for example, a VPS or Vercel with a persistent database) and configure the server environment variables above. Image validation is warning-only in the Pages workflow, so an image issue will not prevent the static storefront from deploying.
+
 ## Images
 All files in `public/assets/` are real images. The product and hero photos currently come from the supplied `melt-culture-site/images` set (screenshot-resolution crops): to upgrade one, overwrite the file in `public/assets/` with your high-res version under the **same filename**. `pnpm check:assets` fails if a Git LFS pointer stub sneaks back in.
 
 ## Routes
-`/`, `/shop`, `/christmas`, `/gifting`, `/collectibles`, `/flora-fauna`, `/edible-illusions`, `/spooky-goth`, `/indian-festivities`, `/our-pov`. `/shop-all`, `/flora-and-fauna` and `/spooky-and-goth` redirect to them.
+`/`, `/shop`, `/christmas`, `/gifting`, `/collectibles`, `/flora-fauna`, `/edible-illusions`, `/spooky-goth`, `/indian-festivities`, `/our-pov`. The server-hosted app redirects `/shop-all`, `/flora-and-fauna` and `/spooky-and-goth`; GitHub Pages does not support those redirects.
 
 ## What was added or changed
 New: `src/lib/catalog.ts`, `src/lib/contact.ts`, `src/collections/Orders.ts`, `src/migrations/`, `src/app/api/razorpay/*`, `src/components/storefront/{bag.ts,BagCheckout.tsx,bag.css}`, `scripts/check-assets.mjs`, `.env.example`.
-Edited: `StorefrontApp.tsx` (bag wiring), `payload.config.ts` (Orders, optional standalone DB), `next.config.ts` (route aliases), `package.json`.
-Untouched: `styles.css`, the 10 page components, `SmallScreenExperience.tsx`.
+Edited: `StorefrontApp.tsx` (bag wiring and catalog price display), `SmallScreenExperience.tsx` (mobile pricing and checkout actions), `payload.config.ts` (Orders, optional standalone DB), `next.config.ts` (route aliases), `package.json`.

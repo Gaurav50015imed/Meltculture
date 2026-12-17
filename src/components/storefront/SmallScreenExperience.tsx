@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { findProduct, formatCatalogPrice } from "@/lib/catalog";
+import { withBasePath } from "@/lib/site-mode";
 
 export type SmallRoute =
   | "/"
@@ -217,10 +219,11 @@ type Props = {
   route: SmallRoute;
   onNavigate: (route: SmallRoute) => void;
   onBuy: (product?: string) => void;
+  onOpenBag: () => void;
   onDetails: (product: Product) => void;
 };
 
-export default function SmallScreenExperience({ route, onNavigate, onBuy, onDetails }: Props) {
+export default function SmallScreenExperience({ route, onNavigate, onBuy, onOpenBag, onDetails }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const content = pageContent[route];
@@ -246,7 +249,7 @@ export default function SmallScreenExperience({ route, onNavigate, onBuy, onDeta
       <div className="small-announcement">SLOW LUXURY IN A FAST WORLD · HAND-POURED IN PUNE</div>
       <header className="small-header">
         <button className="small-logo" type="button" onClick={() => go("/")} aria-label="Melt Culture home">
-          <img src="/assets/a42b8c969078b231.svg" alt="Melt Culture" />
+          <img src={withBasePath("/assets/a42b8c969078b231.svg")} alt="Melt Culture" />
         </button>
         <button
           ref={menuButtonRef}
@@ -282,13 +285,13 @@ export default function SmallScreenExperience({ route, onNavigate, onBuy, onDeta
               <button type="button" className="small-button small-button--primary" onClick={() => go(route === "/gifting" ? "/gifting" : "/shop")}>
                 {route === "/gifting" ? "Start gifting ↗" : "Shop the collection ↗"}
               </button>
-              <button type="button" className="small-button small-button--secondary" onClick={() => onBuy()}>
-                Ask on WhatsApp
+              <button type="button" className="small-button small-button--secondary" onClick={() => go("/shop")}>
+                Browse the shop
               </button>
             </div>
           </div>
           <div className="small-hero-media">
-            <img src={content.hero} alt="" />
+            <img src={withBasePath(content.hero)} alt="" />
           </div>
         </section>
 
@@ -310,11 +313,16 @@ export default function SmallScreenExperience({ route, onNavigate, onBuy, onDeta
             {content.products.map((product) => (
               <article className="small-product-card" key={product.name}>
                 <button className="small-product-image" type="button" onClick={() => onDetails(product)} aria-label={`View ${product.name}`}>
-                  <img src={product.image} alt="" />
+                  <img src={withBasePath(product.image)} alt="" />
                 </button>
                 <div className="small-product-copy">
                   <p className="small-product-meta">HAND-FINISHED · GIFT-READY</p>
                   <h3>{product.name}</h3>
+                  {findProduct(product.name) && (
+                    <p className="small-product-price">
+                      {formatCatalogPrice(findProduct(product.name)!.priceInr)}
+                    </p>
+                  )}
                   <p>{product.description}</p>
                   <div className="small-product-actions">
                     <button type="button" className="small-button small-button--primary" onClick={() => onBuy(product.name)}>
@@ -334,14 +342,14 @@ export default function SmallScreenExperience({ route, onNavigate, onBuy, onDeta
           <p className="small-eyebrow">MADE PERSONAL</p>
           <h2>Found your kind of odd?</h2>
           <p>Tell us the design, quantity and occasion you have in mind. We’ll help with colours, gifting and delivery across India.</p>
-          <button type="button" className="small-button small-button--primary" onClick={() => onBuy()}>
-            Talk to us on WhatsApp ↗
+          <button type="button" className="small-button small-button--primary" onClick={() => go("/shop")}>
+            Shop candles ↗
           </button>
         </section>
       </div>
 
       <footer className="small-footer">
-        <img src="/assets/0ce47e9b746f4705.svg" alt="" />
+        <img src={withBasePath("/assets/0ce47e9b746f4705.svg")} alt="" />
         <p>Hand-poured objects.<br />For wonderfully different people.</p>
         <div>
           {navigation.slice(0, 4).map((item) => (
@@ -353,7 +361,7 @@ export default function SmallScreenExperience({ route, onNavigate, onBuy, onDeta
 
       <div className="small-sticky-buy" role="group" aria-label="Quick ordering actions">
         <button type="button" onClick={() => go("/shop")}>Shop all oddities</button>
-        <button type="button" onClick={() => onBuy()}>Buy on WhatsApp ↗</button>
+        <button type="button" onClick={onOpenBag}>Your bag · Checkout</button>
       </div>
     </div>
   );
