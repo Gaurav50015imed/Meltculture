@@ -19,6 +19,13 @@ const dirname = path.dirname(filename)
 const databaseUri = process.env.DATABASE_URI
 const standalone = Boolean(databaseUri)
 
+if (standalone && process.env.AWS_EXECUTION_ENV && !process.env.FIGMA_CONTENT_API_ACCESS_KEY) {
+  // The Figma plugin otherwise initializes a local token store, which is unsupported on Lambda.
+  // Figma services are disabled in standalone mode; this non-secret sentinel only selects its
+  // API-key auth branch so Payload orders can build without Figma credentials.
+  process.env.FIGMA_CONTENT_API_ACCESS_KEY = 'standalone-disabled'
+}
+
 if (process.env.VERCEL && !databaseUri) {
   throw new Error(
     'Vercel deployment requires DATABASE_URI for a persistent libSQL/Turso database. Configure DATABASE_URI and DATABASE_AUTH_TOKEN in the Vercel project settings.',
@@ -71,8 +78,6 @@ export default buildFigmaConfig({
         // Stable placeholders are safe here: standalone mode never calls the Figma services.
         environmentId: process.env.FIGMA_EID || 'standalone',
         contentSystemId: process.env.FIGMA_CONTENT_API_CONTENT_SYSTEM_ID || 'standalone',
-        // The Figma package otherwise initializes a local token store, which is unsupported on Lambda.
-        ...(process.env.AWS_EXECUTION_ENV ? { accessKey: 'standalone-disabled' } : {}),
       }
     : {
         imageTransforms: {
