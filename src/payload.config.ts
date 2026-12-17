@@ -57,7 +57,14 @@ export default buildFigmaConfig({
       }
     : {}),
   figma: standalone
-    ? { useContentSystem: false, storage: false }
+    ? {
+        useContentSystem: false,
+        storage: false,
+        // The Figma config builder requires IDs even when its content system is disabled.
+        // Stable placeholders are safe here: standalone mode never calls the Figma services.
+        environmentId: process.env.FIGMA_EID || 'standalone',
+        contentSystemId: process.env.FIGMA_CONTENT_API_CONTENT_SYSTEM_ID || 'standalone',
+      }
     : {
         imageTransforms: {
           collections: { [Media.slug]: { variants: [] } },
