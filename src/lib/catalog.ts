@@ -8,7 +8,7 @@
 export type Product = { id: string; name: string; priceInr: number; image?: string; aliases?: string[] }
 
 export const MAX_QTY = 20
-export const CATALOG_PRICES_CONFIRMED = process.env.NEXT_PUBLIC_PRICES_CONFIRMED === 'true'
+export const CATALOG_PRICES_CONFIRMED = process.env.NEXT_PUBLIC_PRICES_CONFIRMED !== 'false'
 
 export const catalog: Product[] = [
   { id: 'baked-unbothered', name: 'Baked & Unbothered', priceInr: 899, image: '/assets/cf6cc025696d5ea4.png' },

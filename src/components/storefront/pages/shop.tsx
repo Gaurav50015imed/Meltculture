@@ -267,7 +267,7 @@ export default function ShopAllEveryLittleOddity() {
               Prices shown. Checkout online.
             </p>
             <p className="font-['Inter:Regular'] font-normal leading-[22px] not-italic relative shrink-0 text-[#5f726a] text-[14px] w-[420px]" data-node-id="1:6858">
-              Add pieces to your bag, enter delivery details and pay securely with Razorpay.
+              Add pieces to your bag, enter delivery details and pay securely with Razorpay. Listed prices include shipping across India.
             </p>
           </div>
         </div>

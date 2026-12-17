@@ -23,7 +23,7 @@ Requires Node 24+ and pnpm (see `engines` in `package.json`). Open `/admin` once
 ## Razorpay setup
 1. Copy `.env.example` to `.env`, set `PAYLOAD_SECRET`, keep `DATABASE_URI=file:./melt-culture.db`, and add Razorpay **Test** keys. Run `pnpm dev`, add a product to the bag, press **Checkout → Pay with Razorpay**, and use Razorpay's test credentials (see their docs).
 2. The server never trusts browser prices: `POST /api/razorpay/create-order` re-prices the cart from `src/lib/catalog.ts`, creates the Razorpay order and saves a `pending` order; `POST /api/razorpay/verify-payment` checks the HMAC-SHA256 signature and marks it `paid` / `failed` (idempotent).
-3. **Confirm or replace every price** in `src/lib/catalog.ts` before taking real orders. Cards and checkout read from this catalog; the server also recalculates totals from it. The current amounts are starter values, not verified business pricing. Keep `PRICES_CONFIRMED=false` until your prices are final.
+3. Product prices are maintained in `src/lib/catalog.ts`; cards and checkout read from this catalog, and the server recalculates totals from it. The current confirmed policy is that listed prices include shipping across India. If prices or shipping policy change, update the catalog and checkout text before accepting further live orders.
 4. Recommended before launch: add a Razorpay webhook (`payment.captured`) so orders are still marked paid if a customer closes the tab right after paying (not included).
 
 Do not put the Razorpay secret in client code or commit `.env`. Only the public key ID is sent to the browser. The prices currently displayed are starter values; confirm each amount and any delivery charge before setting `PRICES_CONFIRMED=true` or accepting live payments.

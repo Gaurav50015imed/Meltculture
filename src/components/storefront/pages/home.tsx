@@ -1042,7 +1042,7 @@ export default function HomeTheCuriousWorkshop() {
               See it. Love it. Take it home.
             </p>
             <p className="font-['Inter:Regular'] font-normal leading-[25px] relative shrink-0 text-[#2a453d] text-[16px] w-[1120px]" data-node-id="1:4796">
-              Add your favourite hand-poured candles to your bag and pay securely with Razorpay. For custom colours or gifting quantities, send us a separate enquiry.
+              Add your favourite hand-poured candles to your bag and pay securely with Razorpay. Listed prices include shipping across India. For custom colours or gifting quantities, send us a separate enquiry.
             </p>
           </div>
           <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="1:4797">

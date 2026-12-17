@@ -232,7 +232,7 @@ export default function BagCheckout() {
             {step !== "done" && (
               <footer>
                 <div className="mc-bag-total"><span>Subtotal</span><strong>{formatCatalogPrice(subtotal)}</strong></div>
-                <p>{STATIC_EXPORT ? "Razorpay needs a server-hosted deployment; GitHub Pages cannot process payments." : "Shipping across India is confirmed with you after your order."}</p>
+                <p>{STATIC_EXPORT ? "Razorpay needs a server-hosted deployment; GitHub Pages cannot process payments." : "Shipping across India is included in the listed prices."}</p>
                 {step === "bag" ? (
                   <>
                     <button className="mc-dialog-action" type="button" disabled={!items.length || STATIC_EXPORT} onClick={() => setStep("details")}>
