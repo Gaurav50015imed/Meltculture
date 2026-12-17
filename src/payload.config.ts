@@ -71,6 +71,8 @@ export default buildFigmaConfig({
         // Stable placeholders are safe here: standalone mode never calls the Figma services.
         environmentId: process.env.FIGMA_EID || 'standalone',
         contentSystemId: process.env.FIGMA_CONTENT_API_CONTENT_SYSTEM_ID || 'standalone',
+        // The Figma package otherwise initializes a local token store, which is unsupported on Lambda.
+        ...(process.env.AWS_EXECUTION_ENV ? { accessKey: 'standalone-disabled' } : {}),
       }
     : {
         imageTransforms: {
