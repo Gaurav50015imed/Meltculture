@@ -8,6 +8,14 @@ export const dynamic = 'force-dynamic'
 
 const str = (v: unknown, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 const fail = (error: string, status = 400) => NextResponse.json({ error }, { status })
+const errorCode = (error: unknown) => {
+  if (!error || typeof error !== 'object') return undefined
+  const value = error as { statusCode?: unknown; error?: { code?: unknown } }
+  return {
+    statusCode: typeof value.statusCode === 'number' ? value.statusCode : undefined,
+    code: typeof value.error?.code === 'string' ? value.error.code : undefined,
+  }
+}
 
 export async function POST(req: Request) {
   const keyId = process.env.RAZORPAY_KEY_ID
@@ -38,14 +46,25 @@ export async function POST(req: Request) {
   if (!/^\d{6}$/.test(shippingAddress.postalCode)) return fail('Please enter a valid 6-digit PIN code.')
 
   const amountPaise = priced.subtotal * 100
+  const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret })
+  let rzpOrder
   try {
-    const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret })
-    const rzpOrder = await razorpay.orders.create({
+    rzpOrder = await razorpay.orders.create({
       amount: amountPaise,
       currency: 'INR',
       receipt: `mc_${Date.now().toString(36)}`,
       notes: { customer: customer.name, phone: customer.phone },
     })
+  } catch (error) {
+    const details = errorCode(error)
+    console.error('[razorpay] order creation failed', details)
+    if (details?.statusCode === 401) {
+      return fail('Razorpay rejected the API credentials. Check that the key ID and secret are a matching pair for the same Razorpay mode.', 502)
+    }
+    return fail('Razorpay could not create the payment order. Check that API orders are enabled for this Razorpay account, then retry.', 502)
+  }
+
+  try {
     const payload = await getPayloadClient()
     const order = await payload.create({
       collection: 'orders',
@@ -57,7 +76,7 @@ export async function POST(req: Request) {
     })
     return NextResponse.json({ orderId: rzpOrder.id, amount: amountPaise, currency: 'INR', keyId, orderNumber: order.orderNumber })
   } catch (error) {
-    console.error('[razorpay] create-order failed', error)
-    return fail('We could not start the payment. Please try again in a moment.', 502)
+    console.error('[razorpay] local order save failed', errorCode(error))
+    return fail('The payment service created an order, but the store could not save it. Please contact the store before retrying.', 503)
   }
 }
