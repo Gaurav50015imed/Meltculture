@@ -49,7 +49,8 @@ const nextConfig: NextConfig = {
         images: { unoptimized: true },
       }
     : {
-        output: 'standalone' as const,
+        // Vercel manages its own serverless output. Keep standalone output for self-hosted Node deployments.
+        ...(process.env.VERCEL ? {} : { output: 'standalone' as const }),
         // Friendly aliases for the app's own route names (/shop, /flora-fauna, /spooky-goth)
         async redirects() {
           return [

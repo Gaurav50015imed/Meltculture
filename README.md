@@ -39,11 +39,11 @@ pnpm build         # needs internet (Google Fonts are fetched at build time)
 pnpm start
 ```
 - **VPS / Docker (simplest)**: SQLite and `/media` uploads need a persistent disk. Set the env vars above on the server.
-- **Vercel / serverless**: local disk is not persistent, so use a hosted libSQL/Turso database (`DATABASE_URI=libsql://…` + `DATABASE_AUTH_TOKEN`) and configure cloud storage for media.
+- **Vercel (Razorpay checkout)**: import this repository and deploy the `main` branch using the standard Next.js build (`pnpm build`), not `pnpm build:pages`. Add these server environment variables in **Project Settings → Environment Variables** for Production (and Preview if testing there): `PAYLOAD_SECRET`, `DATABASE_URI` (a remote Turso/libSQL URL, not `file:`), `DATABASE_AUTH_TOKEN`, `FIGMA_EID`, `FIGMA_CONTENT_API_CONTENT_SYSTEM_ID`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `PRICES_CONFIRMED=false` until every catalog price is confirmed. Set `FIGMA_PUBLIC_URL` to the final public URL if known. Redeploy after adding or changing variables. Never use a `NEXT_PUBLIC_` prefix for secrets. Vercel filesystem storage is ephemeral; configure cloud storage separately if you plan to upload media in Payload Admin.
 - Set the env vars in your host's dashboard, never in the repository.
 
 ### GitHub Pages (static storefront)
-The checked-in workflow at `.github/workflows/github-pages.yml` builds and deploys the storefront whenever you push to `main` (or run it manually from the Actions tab).
+The checked-in workflow at `.github/workflows/github-pages.yml` can publish a static storefront when manually dispatched from the Actions tab. Use the Vercel deployment above for a live store with Razorpay checkout.
 
 1. Upload/commit the whole project, including the hidden `.github` folder, to a GitHub repository on the `main` branch.
 2. In the repository, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source.
@@ -54,7 +54,7 @@ For a custom domain or nonstandard Pages URL, add repository Actions variables u
 - `GHPAGES_BASE_PATH`: the URL path prefix, normally `/<repository-name>` for a project site.
 - `GHPAGES_ROOT_PATH`: set to `true` when the site is served from the domain root (for example, on a custom domain). This overrides the default project-site prefix.
 
-GitHub Pages only hosts static files: Payload Admin, its API, and Razorpay server endpoints are excluded from this build. Online checkout is deliberately disabled there; it will not redirect buyers to WhatsApp or pretend to take payment. To accept direct payments, deploy the full Next.js app to a Node.js host (for example, a VPS or Vercel with a persistent database) and configure the server environment variables above. Image validation is warning-only in the Pages workflow, so an image issue will not prevent the static storefront from deploying.
+GitHub Pages only hosts static files: Payload Admin, its API, and Razorpay server endpoints are excluded from this build. Online checkout is deliberately disabled there; it will not redirect buyers to WhatsApp or pretend to take payment. Image validation is warning-only in the Pages workflow, so an image issue will not prevent the static storefront from deploying.
 
 ## Images
 All files in `public/assets/` are real images. The product and hero photos currently come from the supplied `melt-culture-site/images` set (screenshot-resolution crops): to upgrade one, overwrite the file in `public/assets/` with your high-res version under the **same filename**. `pnpm check:assets` fails if a Git LFS pointer stub sneaks back in.
