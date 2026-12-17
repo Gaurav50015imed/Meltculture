@@ -22,7 +22,7 @@ const makePublicPreviewURL = (() => {
 // moved out of src/app for this build only (and restored immediately after) and the storefront
 // falls back to a WhatsApp enquiry instead (see src/lib/site-mode.ts). The normal `pnpm build`
 // (STATIC_EXPORT unset) is untouched: full Payload + Razorpay, `output: 'standalone'`.
-const STATIC_EXPORT = process.env.STATIC_EXPORT === 'true'
+const STATIC_EXPORT = process.env.STATIC_EXPORT === 'true' && process.env.NODE_ENV === 'production'
 // Repo name for https://<user>.github.io/<repo>/ - override with GHPAGES_BASE_PATH if the repo is renamed.
 const BASE_PATH = STATIC_EXPORT ? (process.env.GHPAGES_BASE_PATH ?? '/Meltculture') : ''
 
