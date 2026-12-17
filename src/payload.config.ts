@@ -16,7 +16,14 @@ const dirname = path.dirname(filename)
 
 // Standalone mode: set DATABASE_URI (e.g. file:./melt-culture.db) to run on your own SQLite/libSQL database
 // with local media storage. Leave it unset to keep the default Figma Make content system.
-const standalone = Boolean(process.env.DATABASE_URI)
+const databaseUri = process.env.DATABASE_URI
+const standalone = Boolean(databaseUri)
+
+if (process.env.VERCEL && !databaseUri) {
+  throw new Error(
+    'Vercel deployment requires DATABASE_URI for a persistent libSQL/Turso database. Configure DATABASE_URI and DATABASE_AUTH_TOKEN in the Vercel project settings.',
+  )
+}
 
 export default buildFigmaConfig({
   admin: {
@@ -50,7 +57,7 @@ export default buildFigmaConfig({
   ...(standalone
     ? {
         db: sqliteAdapter({
-          client: { url: process.env.DATABASE_URI!, authToken: process.env.DATABASE_AUTH_TOKEN },
+          client: { url: databaseUri!, authToken: process.env.DATABASE_AUTH_TOKEN },
           // Dev: schema is pushed automatically. Production: migrations in src/migrations run on start.
           prodMigrations: migrations,
         }),
