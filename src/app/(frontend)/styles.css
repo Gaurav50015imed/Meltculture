@@ -1,0 +1,2577 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "DM Serif Display:Regular";
+  src: url("https://static.figma.com/font/DMSerifDisplay-Regular_2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Inter:Medium";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Inter:Regular";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Inter:Semi Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Space Grotesk:Bold";
+  src: url("https://static.figma.com/font/SpaceGrotesk_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Space Mono:Regular";
+  src: url("https://static.figma.com/font/SpaceMono-Regular_2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@layer base {
+  html {
+    background: #fff7ef;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 320px;
+    color: #2d463e;
+    background: #fff7ef;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  :where(a[href], button, summary, [role="button"], [role="link"], [role="tab"]) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  border: 2px solid #fff7ef;
+  border-radius: 999px;
+  color: #fff7ef;
+  background: #2d463e;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 14px;
+  transform: translateY(-160%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.mc-modal-open {
+  overflow: hidden;
+}
+
+.design-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.design-canvas {
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.design-canvas .web-page,
+.design-canvas .web-section {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.design-canvas :where(a, button, [data-name*="navigation"], [data-name*="wordmark"]) {
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    background-color 180ms ease;
+}
+
+.design-canvas :where(a, button, [data-name*="CTA"], [data-name*="Enquire"], [data-name*="Buy now"], [data-name*="View details"]) {
+  cursor: pointer;
+}
+
+.design-canvas img {
+  user-select: none;
+}
+
+.design-canvas [data-name="Culture ticker"] {
+  justify-content: space-between !important;
+  overflow-x: auto !important;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+
+.design-canvas [data-name="Culture ticker"] > [data-name*="icon and label"] {
+  width: auto !important;
+  min-width: max-content;
+  flex: 0 0 auto;
+}
+
+.design-canvas [data-name="Culture ticker"] > [data-name*="signature"] {
+  width: auto !important;
+  min-width: 80px;
+}
+
+.design-canvas [data-name^="Header"] {
+  position: sticky !important;
+  top: 0;
+  z-index: 60;
+  background: rgb(255 247 239 / 96%);
+  box-shadow: 0 1px 0 rgb(45 70 62 / 10%);
+  backdrop-filter: blur(14px);
+}
+
+.design-canvas :where(a, button, [data-name*="CTA"], [data-name*="Enquire"], [data-name*="Buy now"], [data-name*="View details"]):hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -10px rgb(42 69 61 / 42%);
+}
+
+.design-canvas :where(a, button, [data-name*="CTA"], [data-name*="Enquire"], [data-name*="Buy now"], [data-name*="View details"]):active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 80ms;
+}
+
+.design-canvas .mc-interactive {
+  cursor: pointer;
+}
+
+.design-canvas .mc-interactive.is-active,
+.design-canvas .mc-interactive[aria-current="page"] {
+  color: #a34b42 !important;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.design-canvas .mc-interactive:hover {
+  opacity: 0.84;
+}
+
+.design-canvas .mc-interactive:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.design-canvas :where(a, button, [data-name*="CTA"], [data-name*="Enquire"], [data-name*="Buy now"], [data-name*="View details"]):focus-visible,
+.mc-card:focus-visible,
+.mc-carousel:focus-visible,
+.mc-interactive:focus-visible,
+.mc-card [data-product-image-control]:focus-visible {
+  outline: 3px solid #a34b42;
+  outline-offset: 4px;
+}
+
+.mc-card {
+  cursor: pointer;
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.mc-card img {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-card [data-product-image-control] {
+  cursor: zoom-in;
+}
+
+.mc-card:hover,
+.mc-card:focus-within,
+.mc-card:focus-visible {
+  z-index: 2;
+  transform: translateY(-7px);
+  border-color: #a34b42 !important;
+  box-shadow: 0 20px 42px -22px rgb(42 69 61 / 48%);
+}
+
+.mc-card:hover img,
+.mc-card:focus-within img {
+  transform: scale(1.045);
+}
+
+.mc-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms ease,
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.design-canvas [data-name*="hero" i] img {
+  transform: translate3d(0, var(--parallax-y, 0), 0) scale(1.025);
+  transition: transform 80ms linear;
+  will-change: transform;
+}
+
+.mc-carousel {
+  scrollbar-color: #a3c2b4 transparent;
+  scrollbar-width: thin;
+}
+
+.mc-carousel:empty::after {
+  content: "No little oddities here yet. Please explore another collection.";
+  display: block;
+  width: 100%;
+  padding: 48px;
+  border: 1px solid #a3c2b4;
+  border-radius: 14px;
+  color: #5f726a;
+  font-family: "Inter:Regular", sans-serif;
+  text-align: center;
+}
+
+.floating-whatsapp-cta {
+  position: fixed;
+  right: clamp(16px, 2vw, 32px);
+  bottom: max(clamp(16px, 2vw, 32px), env(safe-area-inset-bottom));
+  z-index: 80;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 247 239 / 38%);
+  border-radius: 50%;
+  color: #fff7ef;
+  background: #2d463e;
+  box-shadow: 0 14px 34px -14px rgb(42 69 61 / 70%);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    background-color 180ms ease;
+}
+
+.floating-whatsapp-cta svg {
+  width: 29px;
+  height: 29px;
+  fill: currentColor;
+}
+
+.floating-whatsapp-cta:hover,
+.floating-whatsapp-cta:focus-visible {
+  transform: translateY(-3px);
+  background: #a34b42;
+  box-shadow: 0 18px 42px -14px rgb(42 69 61 / 82%);
+}
+
+.floating-whatsapp-cta:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.floating-whatsapp-cta:focus-visible,
+.mc-dialog-close:focus-visible,
+.mc-dialog-action:focus-visible {
+  outline: 3px solid #d8ab9f;
+  outline-offset: 3px;
+}
+
+.mc-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(27 45 39 / 76%);
+  backdrop-filter: blur(10px);
+  animation: backdrop-in 240ms ease both;
+}
+
+.mc-image-dialog,
+.mc-product-dialog {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 980px);
+  max-height: calc(100dvh - 48px);
+  border: 1px solid #a3c2b4;
+  border-radius: 18px;
+  color: #2d463e;
+  background: #fff7ef;
+  box-shadow: 0 34px 90px -24px rgb(20 39 33 / 72%);
+  animation: dialog-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mc-image-dialog {
+  width: min(100%, 1040px);
+  padding: 12px;
+}
+
+.mc-image-dialog img {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 130px);
+  border-radius: 12px;
+  object-fit: contain;
+  background: #fdf3eb;
+}
+
+.mc-image-dialog p {
+  margin: 12px 44px 4px 4px;
+  font-family: "Inter:Regular", sans-serif;
+  font-size: 13px;
+}
+
+.mc-product-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+}
+
+.mc-product-dialog > img {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  object-fit: cover;
+}
+
+.mc-product-dialog > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: 54px;
+}
+
+.mc-product-dialog h2 {
+  max-width: 390px;
+  font-family: "DM Serif Display:Regular", serif;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.mc-product-dialog p:not(.mc-dialog-kicker) {
+  color: #5f726a;
+  font-family: "Inter:Regular", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mc-dialog-kicker {
+  color: #a34b42;
+  font-family: "Space Mono:Regular", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.mc-dialog-action {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  color: #fff7ef;
+  background: #a34b42;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 14px;
+}
+
+.mc-dialog-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #a3c2b4;
+  border-radius: 50%;
+  color: #2d463e;
+  background: #fff7ef;
+  box-shadow: 0 8px 24px -14px rgb(42 69 61 / 64%);
+  font-family: "Inter:Regular", sans-serif;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.mc-feedback {
+  position: fixed;
+  right: 24px;
+  bottom: 104px;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(390px, calc(100vw - 48px));
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 1px solid #a3c2b4;
+  border-radius: 12px;
+  color: #fff7ef;
+  background: #2d463e;
+  box-shadow: 0 18px 46px -18px rgb(20 39 33 / 72%);
+  font-family: "Inter:Medium", sans-serif;
+  font-size: 13px;
+  animation: feedback-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mc-feedback--error {
+  border-color: #d8ab9f;
+  background: #7e3f39;
+}
+
+.mc-feedback-mark {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #d2f3e2;
+}
+
+.mc-feedback--error .mc-feedback-mark {
+  background: #f5cdbf;
+}
+
+.loading-shell {
+  min-height: 100dvh;
+  padding: 30px 48px 80px;
+  background: #fff7ef;
+}
+
+.skeleton {
+  overflow: hidden;
+  position: relative;
+  border-radius: 10px;
+  background: #eadfd6;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-nav {
+  width: 100%;
+  height: 68px;
+  margin-bottom: 72px;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.skeleton-kicker {
+  width: 190px;
+  height: 12px;
+  margin-bottom: 34px;
+}
+
+.skeleton-title {
+  width: 86%;
+  height: 190px;
+  margin-bottom: 24px;
+}
+
+.skeleton-copy {
+  width: 72%;
+  height: 54px;
+  margin-bottom: 28px;
+}
+
+.skeleton-button {
+  width: 180px;
+  height: 42px;
+  border-radius: 999px;
+}
+
+.skeleton-hero {
+  width: 100%;
+  height: 520px;
+  border-radius: 48% 48% 44% 40%;
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.52;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+@keyframes feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.design-canvas [class~="w-[1440px]"],
+.design-canvas [class~="w-[1348px]"],
+.design-canvas [class~="w-[1344px]"],
+.design-canvas [class~="w-[1312px]"] {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.design-canvas .mc-product-grid {
+  display: grid !important;
+  width: 100% !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  align-items: stretch !important;
+  gap: 24px !important;
+  overflow: visible !important;
+}
+
+.design-canvas .mc-product-grid > .mc-card {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+.design-canvas [data-name="Christmas drop · Compact collection preview"] .mc-card:not(.mc-overflow-card) {
+  filter: none !important;
+}
+
+.design-canvas [data-name="Christmas drop · Compact collection preview"] .mc-overflow-card {
+  filter: blur(3.5px) !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+.design-canvas [data-name="Christmas drop · Compact collection preview"].has-card-overflow {
+  height: calc(var(--mc-first-row-height) + 235px) !important;
+  overflow: hidden !important;
+}
+
+.design-canvas [data-name="Christmas drop · Compact collection preview"]:not(.has-card-overflow) {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.design-canvas
+  [data-name="Christmas drop · Compact collection preview"]
+  [data-name*="responsive wrap"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 318px)) !important;
+  justify-content: start;
+}
+
+@media (min-width: 1100px) {
+  .design-canvas [class~="w-[1440px]"],
+  .design-canvas [class~="w-[1312px]"] {
+    width: 100% !important;
+  }
+
+  .design-canvas [data-name="Christmas drop"],
+  .design-canvas [data-name="Christmas drop · Compact collection preview"] {
+    height: auto !important;
+    min-height: 0;
+  }
+
+  .design-canvas .mc-product-grid {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    align-items: stretch !important;
+    gap: 24px !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas .mc-product-grid > .mc-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+  .design-canvas .mc-product-grid > .mc-card > :where(div, article),
+  .design-canvas .mc-product-grid > .mc-card [data-name*="photograph" i],
+  .design-canvas .mc-product-grid > .mc-card [data-name*="product image" i],
+  .design-canvas .mc-product-grid > .mc-card [data-name*="details" i],
+  .design-canvas .mc-card [class~="w-[310px]"],
+  .design-canvas .mc-card [class~="w-[278px]"],
+  .design-canvas .mc-card [class~="w-[421.33px]"],
+  .design-canvas .mc-card [class~="w-[421.333px]"] {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .design-canvas .mc-card [data-name*="actions" i] > *,
+  .design-canvas .mc-card [data-name*="Product actions" i] > * {
+    width: auto !important;
+    flex: 1 1 0% !important;
+  }
+
+  .design-canvas [data-name="Original products and collection spotlights"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: stretch !important;
+    gap: 24px !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas [data-name^="Catalogue row"] {
+    display: contents !important;
+  }
+
+  .design-canvas [data-name="Original products and collection spotlights"] > [data-name^="Catalogue row"] > .mc-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+  .design-canvas
+    [data-name="Original products and collection spotlights"]
+    > [data-name^="Catalogue row"]
+    > .mc-card
+    > :where(div, article),
+  .design-canvas
+    [data-name="Original products and collection spotlights"]
+    > [data-name^="Catalogue row"]
+    > .mc-card
+    [data-name*="details" i],
+  .design-canvas
+    [data-name="Original products and collection spotlights"]
+    > [data-name^="Catalogue row"]
+    > .mc-card
+    [data-name*="photograph" i] {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="More collections"] > :last-child,
+  .design-canvas [data-name="Five collection doorways"],
+  .design-canvas [data-name="Four more collection doorways"],
+  .design-canvas [data-name="Occasion row 1"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    align-items: stretch !important;
+    gap: 24px !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas [data-name="More collections"] > :last-child > *,
+  .design-canvas [data-name="Five collection doorways"] > *,
+  .design-canvas [data-name="Four more collection doorways"] > *,
+  .design-canvas [data-name="Occasion row 1"] > * {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+  .design-canvas [data-name="More collections"] > :last-child > * > *,
+  .design-canvas [data-name="Five collection doorways"] > * > *,
+  .design-canvas [data-name="Four more collection doorways"] > * > *,
+  .design-canvas [data-name="Occasion row 1"] > * > * {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 1099px) {
+  .design-canvas {
+    width: 100%;
+    transform: none;
+  }
+
+  .design-canvas [data-name="Header · Original Melt Culture identity"] > [data-name="Desktop navigation · Original wordmark"] {
+    padding-inline: 28px !important;
+  }
+
+  .design-canvas [class~="w-[1020px]"],
+  .design-canvas [class~="w-[1000px]"],
+  .design-canvas [class~="w-[960px]"],
+  .design-canvas [class~="w-[832px]"],
+  .design-canvas [class~="w-[792px]"],
+  .design-canvas [class~="w-[780px]"] {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="Collection hero"] > [data-name*="introduction" i],
+  .design-canvas [data-name="Catalogue hero"] > div,
+  .design-canvas [data-name="Gifting hero"] > div {
+    width: 100% !important;
+  }
+
+  .design-canvas [data-name="Collection hero"] > [data-name*="introduction" i] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas [data-name="Collection hero"] > [data-name*="introduction" i] > * {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .design-canvas [data-name="Original products and collection spotlights"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas [data-name^="Catalogue row"] {
+    display: contents !important;
+  }
+
+  .design-canvas [data-name="Original products and collection spotlights"] .mc-card,
+  .design-canvas [data-name="Original products and collection spotlights"] .mc-card > *,
+  .design-canvas .mc-card [class~="w-[310px]"],
+  .design-canvas .mc-card [class~="w-[278px]"],
+  .design-canvas .mc-card [class~="w-[421.33px]"],
+  .design-canvas .mc-card [class~="w-[421.333px]"] {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+  .design-canvas [data-name*="Things to know" i],
+  .design-canvas [data-name="Three ways to gift"],
+  .design-canvas [data-name="Three small steps to something yours"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas [data-name*="Things to know" i] > *,
+  .design-canvas [data-name="Three ways to gift"] > *,
+  .design-canvas [data-name="Three small steps to something yours"] > * {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .mc-carousel {
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: inline mandatory;
+    touch-action: pan-x;
+  }
+
+  .mc-carousel > * {
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .design-canvas .mc-product-grid,
+  .design-canvas [data-name*="product row" i],
+  .design-canvas [data-name*="responsive wrap" i],
+  .design-canvas [data-name="Five collection doorways"],
+  .design-canvas [data-name="Four more collection doorways"],
+  .design-canvas [data-name="Occasion row 1"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    align-items: stretch;
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .design-canvas [class~="px-[64px]"],
+  .design-canvas [class~="px-[48px]"] {
+    padding-right: 20px !important;
+    padding-left: 20px !important;
+  }
+
+  .design-canvas [class~="p-[64px]"],
+  .design-canvas [class~="p-[48px]"],
+  .design-canvas [class~="p-[44px]"] {
+    padding: 32px 20px !important;
+  }
+
+  .design-canvas [data-name="Desktop navigation · Original wordmark"] {
+    min-height: 66px;
+    padding: 8px 16px !important;
+  }
+
+  .design-canvas [data-name="Primary navigation links"] {
+    display: none !important;
+  }
+
+  .design-canvas [data-name="Desktop navigation · Original wordmark"] > :last-child {
+    min-width: 0 !important;
+    padding-inline: 14px !important;
+  }
+
+  .design-canvas [data-name="Collection hero"] > [data-name*="introduction" i] {
+    grid-template-columns: 1fr;
+    gap: 24px !important;
+  }
+
+  .design-canvas [data-name="Collection hero"] [class~="w-[644px]"],
+  .design-canvas [data-name="Collection hero"] [class~="w-[620px]"],
+  .design-canvas [data-name="Collection hero"] [class~="w-[604px]"],
+  .design-canvas [data-name="Collection hero"] [class~="w-[600px]"],
+  .design-canvas [data-name="Collection hero"] [class~="w-[590px]"],
+  .design-canvas [data-name="Catalogue hero"] [class~="w-[604px]"],
+  .design-canvas [data-name="Gifting hero"] [class~="w-[620px]"] {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="Collection hero"] [class~="text-[80px]"],
+  .design-canvas [data-name="Catalogue hero"] [class~="text-[80px]"],
+  .design-canvas [data-name="Gifting hero"] [class~="text-[80px]"] {
+    font-size: clamp(52px, 16vw, 68px) !important;
+    line-height: 0.98 !important;
+  }
+
+  .design-canvas [data-name="Collection hero"] [class~="leading-[84px]"],
+  .design-canvas [data-name="Catalogue hero"] [class~="leading-[84px]"] {
+    line-height: 1 !important;
+  }
+
+  .design-canvas [data-name*="Original collection portrait" i] {
+    width: 100% !important;
+    max-width: 620px;
+    margin-inline: auto;
+    overflow: hidden !important;
+  }
+
+  .design-canvas [data-name*="Original collection portrait" i] > :first-child {
+    right: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+  }
+
+  .design-canvas [data-name*="Original collection photograph" i] {
+    right: 20px !important;
+    left: 20px !important;
+    width: auto !important;
+  }
+
+  .design-canvas [data-node-id="1:340"] {
+    height: 760px !important;
+  }
+
+  .design-canvas [data-node-id="1:340"] > [data-node-id="1:341"] {
+    right: 20px !important;
+    left: 20px !important;
+    top: 34px !important;
+    gap: 28px !important;
+  }
+
+  .design-canvas [data-node-id="1:340"] [class~="text-[99px]"] {
+    font-size: clamp(54px, 17vw, 72px) !important;
+    white-space: normal !important;
+  }
+
+  .design-canvas [data-node-id="1:340"] [class~="w-[620px]"] {
+    width: 100% !important;
+  }
+
+  .design-canvas [data-node-id="1:340"] [data-name^="Illustration"] {
+    left: 36px !important;
+    top: 470px !important;
+    transform: scale(0.46);
+    transform-origin: top left;
+  }
+
+  .design-canvas [data-node-id="1:340"] > p:not(:first-child) {
+    display: none;
+  }
+
+  .design-canvas [data-name="Culture ticker"] {
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+  }
+
+  .design-canvas [data-name="The Christmas drop"] {
+    height: auto !important;
+    padding: 36px 20px;
+  }
+
+  .design-canvas [data-name="The Christmas drop"] > :first-child {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    align-items: stretch !important;
+  }
+
+  .design-canvas [data-name="Christmas drop · Compact collection preview"] {
+    height: auto !important;
+  }
+
+  .design-canvas [data-name="Original products and collection spotlights"],
+  .design-canvas .mc-product-grid:not(.mc-carousel),
+  .design-canvas [data-name="Five collection doorways"],
+  .design-canvas [data-name="Four more collection doorways"],
+  .design-canvas [data-name="Occasion row 1"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas [data-name*="Things to know" i],
+  .design-canvas [data-name="Three ways to gift"],
+  .design-canvas [data-name="Three small steps to something yours"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .design-canvas [data-name^="Catalogue row"] {
+    display: contents !important;
+  }
+
+  .design-canvas [data-name="Footer · Brand and navigation"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px !important;
+  }
+
+  .design-canvas [data-name="Footer · Brand and navigation"] > * {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .floating-whatsapp-cta {
+    width: 54px;
+    height: 54px;
+  }
+
+  .mc-feedback {
+    right: 16px;
+    bottom: 88px;
+    width: calc(100vw - 32px);
+  }
+
+  .design-canvas [data-name*="product row" i],
+  .design-canvas [data-name*="responsive wrap" i],
+  .design-canvas [data-name*="collection links" i],
+  .design-canvas [data-name*="collection doorways" i] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 28px !important;
+    padding-right: 160px;
+  }
+
+  .design-canvas .mc-carousel > * {
+    flex: 0 0 min(84vw, 360px) !important;
+    width: min(84vw, 360px) !important;
+    min-width: min(84vw, 360px) !important;
+  }
+
+  .mc-product-dialog {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    overflow-y: auto;
+  }
+
+  .mc-product-dialog > img {
+    height: min(42dvh, 360px);
+    min-height: 0;
+  }
+
+  .mc-product-dialog > div {
+    gap: 12px;
+    padding: 30px 24px 26px;
+  }
+
+  .mc-product-dialog h2 {
+    font-size: 36px;
+  }
+
+  .loading-shell {
+    padding: 20px;
+  }
+
+  .skeleton-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .skeleton-nav {
+    height: 56px;
+    margin-bottom: 48px;
+  }
+
+  .skeleton-title {
+    height: 110px;
+  }
+
+  .skeleton-hero {
+    height: 300px;
+  }
+}
+
+/* Dedicated phone and tablet product experience. Desktop Figma pages remain isolated above. */
+.small-viewport {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: #fff7ef;
+}
+
+.small-experience {
+  --small-accent: #fff7ef;
+  min-height: 100dvh;
+  padding-bottom: 32px;
+  color: #2d463e;
+  background: #fff7ef;
+}
+
+.small-experience--mint {
+  --small-accent: #d2f3e2;
+}
+
+.small-experience--blush {
+  --small-accent: #f2dcda;
+}
+
+.small-experience--amber {
+  --small-accent: #f8e4c3;
+}
+
+.small-announcement {
+  padding: 7px 16px;
+  color: #fff7ef;
+  background: #2d463e;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 14px;
+  text-align: center;
+}
+
+.small-header {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  padding: 8px 20px;
+  border-bottom: 1px solid rgb(45 70 62 / 16%);
+  background: rgb(253 243 235 / 96%);
+  backdrop-filter: blur(14px);
+}
+
+.small-logo {
+  display: block;
+  width: 74px;
+  padding: 0;
+}
+
+.small-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.small-menu-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid #2d463e;
+  border-radius: 999px;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 13px;
+}
+
+.small-menu-lines,
+.small-menu-lines::before,
+.small-menu-lines::after {
+  display: block;
+  width: 15px;
+  height: 1px;
+  content: "";
+  background: currentColor;
+}
+
+.small-menu-lines {
+  position: relative;
+}
+
+.small-menu-lines::before {
+  position: absolute;
+  top: -4px;
+}
+
+.small-menu-lines::after {
+  position: absolute;
+  top: 4px;
+}
+
+.small-menu {
+  position: absolute;
+  top: calc(100% + 1px);
+  right: 0;
+  left: 0;
+  display: grid;
+  padding: 12px 20px 20px;
+  border-bottom: 1px solid #a3c2b4;
+  background: #fdf3eb;
+  box-shadow: 0 20px 36px -24px rgb(42 69 61 / 45%);
+  animation: small-menu-in 220ms ease both;
+}
+
+.small-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  border-bottom: 1px solid rgb(163 194 180 / 62%);
+  font-family: "DM Serif Display:Regular", serif;
+  font-size: 24px;
+  text-align: left;
+}
+
+.small-menu button[aria-current="page"] {
+  color: #a34b42;
+}
+
+.small-hero {
+  display: grid;
+  padding: 36px 20px 28px;
+  background: var(--small-accent);
+}
+
+.small-hero-copy {
+  min-width: 0;
+}
+
+.small-eyebrow,
+.small-product-meta {
+  color: #a34b42;
+  font-family: "Space Mono:Regular", monospace;
+  font-size: 10px;
+  letter-spacing: 0.055em;
+  line-height: 16px;
+}
+
+.small-hero h1 {
+  max-width: 660px;
+  margin-top: 16px;
+  font-family: "DM Serif Display:Regular", serif;
+  font-size: clamp(48px, 13.6vw, 66px);
+  font-weight: 400;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.small-hero h2 {
+  max-width: 560px;
+  margin-top: 14px;
+  font-family: "Space Grotesk:Bold", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.small-hero-copy > p:last-of-type {
+  max-width: 600px;
+  margin-top: 13px;
+  font-family: "Inter:Regular", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.small-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.small-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #a3c2b4;
+  border-radius: 999px;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.small-button--primary {
+  border-color: #a34b42;
+  color: #fff7ef;
+  background: #a34b42;
+}
+
+.small-button--secondary {
+  color: #2d463e;
+  background: #fff7ef;
+}
+
+.small-button:hover,
+.small-button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -14px rgb(42 69 61 / 58%);
+}
+
+.small-button:active {
+  transform: scale(0.98);
+}
+
+.small-button:focus-visible,
+.small-menu-button:focus-visible,
+.small-logo:focus-visible,
+.small-product-image:focus-visible,
+.small-collection-nav button:focus-visible,
+.small-sticky-buy button:focus-visible {
+  outline: 3px solid #a34b42;
+  outline-offset: 3px;
+}
+
+.small-hero-media {
+  overflow: hidden;
+  height: 210px;
+  margin-top: 26px;
+  border: 1px solid rgb(163 194 180 / 72%);
+  border-radius: 46% 46% 18px 18px;
+  background: #fdf3eb;
+}
+
+.small-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.small-collection-nav {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 15px 20px;
+  border-block: 1px solid rgb(163 194 180 / 64%);
+  background: #d2f3e2;
+  scrollbar-width: none;
+  scroll-snap-type: inline mandatory;
+}
+
+.small-collection-nav::-webkit-scrollbar,
+.small-product-list::-webkit-scrollbar {
+  display: none;
+}
+
+.small-collection-nav button {
+  min-height: 44px;
+  flex: 0 0 auto;
+  padding: 8px 15px;
+  border: 1px solid #a3c2b4;
+  border-radius: 999px;
+  background: #fff7ef;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 12px;
+  scroll-snap-align: start;
+}
+
+.small-collection-nav button[aria-current="page"] {
+  border-color: #2d463e;
+  color: #fff7ef;
+  background: #2d463e;
+}
+
+.small-products {
+  padding: 40px 0 48px;
+}
+
+.small-section-heading {
+  padding: 0 20px;
+}
+
+.small-section-heading h2,
+.small-gifting-callout h2 {
+  margin-top: 8px;
+  font-family: "DM Serif Display:Regular", serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.small-section-heading > p:last-child,
+.small-gifting-callout > p:not(.small-eyebrow) {
+  max-width: 620px;
+  margin-top: 10px;
+  color: #5f726a;
+  font-family: "Inter:Regular", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.small-product-list {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 24px 20px 8px;
+  scroll-padding-inline: 20px;
+  scrollbar-width: none;
+  scroll-snap-type: inline mandatory;
+}
+
+.small-product-card {
+  overflow: hidden;
+  min-width: min(82vw, 330px);
+  flex: 0 0 min(82vw, 330px);
+  border: 1px solid #a3c2b4;
+  border-radius: 14px;
+  background: #fff7ef;
+  scroll-snap-align: start;
+  box-shadow: 0 10px 24px -22px rgb(42 69 61 / 52%);
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.small-product-card:hover,
+.small-product-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 38px -24px rgb(42 69 61 / 55%);
+}
+
+.small-product-image {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 210px;
+  background: #fdf3eb;
+}
+
+.small-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.small-product-card:hover .small-product-image img {
+  transform: scale(1.04);
+}
+
+.small-product-copy {
+  padding: 18px;
+}
+
+.small-product-copy h3 {
+  min-height: 52px;
+  margin-top: 6px;
+  font-family: "Space Grotesk:Bold", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.small-product-copy > p:not(.small-product-meta) {
+  min-height: 43px;
+  margin-top: 8px;
+  color: #5f726a;
+  font-family: "Inter:Regular", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.small-product-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.small-product-actions .small-button {
+  min-width: 0;
+  padding-inline: 10px;
+}
+
+.small-gifting-callout {
+  margin: 0 20px 42px;
+  padding: 28px 24px;
+  border-radius: 14px;
+  background: #d8ab9f;
+}
+
+.small-gifting-callout .small-button {
+  margin-top: 20px;
+}
+
+.small-footer {
+  display: grid;
+  gap: 18px;
+  padding: 32px 20px 100px;
+  color: #fff7ef;
+  background: #2d463e;
+}
+
+.small-footer > img {
+  width: 72px;
+}
+
+.small-footer > p {
+  font-family: "DM Serif Display:Regular", serif;
+  font-size: 22px;
+  line-height: 1.14;
+}
+
+.small-footer > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+}
+
+.small-footer button,
+.small-footer small {
+  color: #fdf3eb;
+  font-family: "Inter:Regular", sans-serif;
+  font-size: 11px;
+  text-align: left;
+}
+
+.small-footer button {
+  min-height: 44px;
+}
+
+.small-menu button:active,
+.small-menu-button:active,
+.small-collection-nav button:active,
+.small-footer button:active,
+.small-sticky-buy button:active {
+  opacity: 0.78;
+  transform: scale(0.98);
+}
+
+.small-footer button:focus-visible {
+  outline: 3px solid #d8ab9f;
+  outline-offset: 3px;
+}
+
+.small-footer small {
+  padding-top: 16px;
+  border-top: 1px solid rgb(255 247 239 / 22%);
+  line-height: 1.5;
+}
+
+.small-sticky-buy {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 75;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 8px;
+  padding: 10px 14px max(10px, env(safe-area-inset-bottom));
+  border-top: 1px solid #a3c2b4;
+  background: rgb(255 247 239 / 96%);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 -14px 34px -26px rgb(42 69 61 / 65%);
+}
+
+.small-sticky-buy button {
+  min-height: 46px;
+  border: 1px solid #2d463e;
+  border-radius: 999px;
+  font-family: "Inter:Semi Bold", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.small-sticky-buy button:last-child {
+  border-color: #a34b42;
+  color: #fff7ef;
+  background: #a34b42;
+}
+
+body:has(.small-experience) .floating-whatsapp-cta {
+  bottom: max(78px, calc(env(safe-area-inset-bottom) + 70px));
+}
+
+body:has(.small-experience) .mc-feedback {
+  bottom: 142px;
+}
+
+@keyframes small-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .small-header,
+  .small-hero,
+  .small-products,
+  .small-gifting-callout,
+  .small-footer {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  .small-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.85fr);
+    align-items: center;
+    gap: 42px;
+    min-height: 570px;
+    padding-block: 48px;
+  }
+
+  .small-hero h1 {
+    font-size: clamp(60px, 7.5vw, 78px);
+  }
+
+  .small-hero-media {
+    height: 390px;
+    margin-top: 0;
+  }
+
+  .small-collection-nav {
+    padding-inline: 40px;
+  }
+
+  .small-products {
+    padding-block: 54px;
+  }
+
+  .small-section-heading {
+    padding: 0;
+  }
+
+  .small-product-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    overflow: visible;
+    padding: 28px 0 0;
+  }
+
+  .small-product-card {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .small-product-image {
+    height: 230px;
+  }
+
+  .small-gifting-callout {
+    margin: 0 40px 54px;
+  }
+
+  .small-footer {
+    grid-template-columns: 1.1fr 1fr;
+    padding-bottom: 38px;
+  }
+
+  .small-footer small {
+    grid-column: 1 / -1;
+  }
+
+  .small-sticky-buy {
+    display: none;
+  }
+
+  body:has(.small-experience) .floating-whatsapp-cta {
+    bottom: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .design-canvas [data-name="The making matters · Original illustrated craft story"] {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .design-canvas [data-name="Inside the studio · illustrated craft story"] {
+    padding-right: clamp(32px, 4vw, 56px) !important;
+    padding-left: clamp(32px, 4vw, 56px) !important;
+  }
+
+  .design-canvas .web-section {
+    padding-left: clamp(40px, 4.45vw, 120px);
+    padding-right: clamp(40px, 4.45vw, 120px);
+  }
+
+  .design-canvas .web-section > * {
+    max-width: 100% !important;
+  }
+
+  .design-canvas .web-section > [class*="w-[1312px]"],
+  .design-canvas .web-section > [class*="w-[1348px]"],
+  .design-canvas .web-section > [class*="w-[1344px]"],
+  .design-canvas .web-section > [class*="w-[1280px]"] {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* Preserve the approved split compositions while allowing their columns to
+     grow with the viewport instead of inheriting a Figma frame width. */
+  .design-canvas [data-name="A whole workshop of oddities"],
+  .design-canvas [data-name="A point of view · Words and maker illustration"],
+  .design-canvas [data-name="A gift with a little more you"],
+  .design-canvas [data-name="Collection introduction"],
+  .design-canvas [data-name*="collection introduction"] {
+    display: grid !important;
+    grid-template-columns: minmax(320px, 0.92fr) minmax(440px, 1.08fr);
+    gap: clamp(36px, 4vw, 96px) !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="A whole workshop of oddities"] > *,
+  .design-canvas [data-name="A point of view · Words and maker illustration"] > *,
+  .design-canvas [data-name="A gift with a little more you"] > *,
+  .design-canvas [data-name="Collection introduction"] > *,
+  .design-canvas [data-name*="collection introduction"] > * {
+    min-width: 0;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="Gift-ready hamper photography"] > div,
+  .design-canvas [data-name="Collection hero photography"],
+  .design-canvas [data-name*="collection hero photography"] {
+    width: 100% !important;
+  }
+
+  .design-canvas [data-name="Five collection doorways"] {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: clamp(20px, 2vw, 40px) !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas [data-name="Five collection doorways"] > * {
+    width: 100% !important;
+  }
+
+  .design-canvas [data-name^="Occasion row"],
+  .design-canvas [data-name="Three ways to gift"] {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(20px, 2vw, 40px) !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas [data-name^="Occasion row"] > *,
+  .design-canvas [data-name="Three ways to gift"] > * {
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  .design-canvas [data-name^="Occasion row"] > * > :first-child,
+  .design-canvas [data-name="Three ways to gift"] > * > :first-child {
+    width: 100% !important;
+  }
+
+  .design-canvas .mc-product-grid,
+  .design-canvas [data-name*="Related collection"] {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(clamp(230px, 20vw, 360px), 1fr)
+    ) !important;
+    width: 100% !important;
+  }
+
+  .design-canvas .mc-product-card {
+    width: 100% !important;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .design-canvas .web-section {
+    padding-left: clamp(64px, 4.45vw, 86px);
+    padding-right: clamp(64px, 4.45vw, 86px);
+  }
+}
+
+@media (min-width: 1920px) {
+  .design-canvas .web-section {
+    padding-left: clamp(86px, 5vw, 128px);
+    padding-right: clamp(86px, 5vw, 128px);
+  }
+
+  .design-canvas [data-name="A whole workshop of oddities"],
+  .design-canvas [data-name="A point of view · Words and maker illustration"],
+  .design-canvas [data-name="A gift with a little more you"],
+  .design-canvas [data-name="Collection introduction"],
+  .design-canvas [data-name*="collection introduction"] {
+    grid-template-columns: minmax(480px, 0.9fr) minmax(680px, 1.1fr);
+  }
+
+  .design-canvas .mc-product-grid,
+  .design-canvas [data-name*="Related collection"] {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+  }
+}
+
+/* Shared editorial alignment and section-fill corrections for generated
+   desktop pages. Keep headings anchored to the same left gutter while
+   allowing supporting copy, imagery and cards to use the remaining width. */
+@media (min-width: 1024px) {
+  .design-canvas :where(
+      [data-name="Collection directory"],
+      [data-name="Catalogue"],
+      [data-name="Slow luxury statement"],
+      [data-name="Inside the studio · illustrated craft story"],
+      [data-name="Brand principles"],
+      [data-name="Join the curious"],
+      [data-name="Brand story & candle FAQs"]
+    ) {
+    text-align: left;
+  }
+
+  .design-canvas :where(
+      [data-name="Catalogue heading and browsing help"],
+      [data-name="The whole curious lot"],
+      [data-name="What feels like us"],
+      [data-name="Story introduction"]
+    ) {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: none !important;
+    text-align: left;
+  }
+
+  .design-canvas [data-name="Collection directory"] > p,
+  .design-canvas [data-name="The whole curious lot"] > *,
+  .design-canvas [data-name="What feels like us"] > *,
+  .design-canvas [data-name="Brand story & candle FAQs"] > p {
+    width: 100% !important;
+    max-width: none !important;
+    text-align: left;
+  }
+
+  .design-canvas [data-name="Catalogue heading and browsing help"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    gap: clamp(32px, 5vw, 96px) !important;
+  }
+
+  .design-canvas [data-name="Catalogue heading and browsing help"] > *,
+  .design-canvas [data-name="Catalogue filters and sort"] > *,
+  .design-canvas [data-name="Our Pune story and candle questions"] > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="Catalogue filters and sort"] {
+    width: 100% !important;
+    gap: 24px;
+  }
+
+  .design-canvas [data-name="Filter the workshop"] {
+    width: auto !important;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+  }
+
+  .design-canvas [data-name="Slow luxury · A reason to notice more"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 7vw, 140px) !important;
+  }
+
+  .design-canvas [data-name="Slow luxury · A reason to notice more"] > *,
+  .design-canvas [data-name="Slow luxury · A reason to notice more"] > * > *,
+  .design-canvas [data-name="Slow luxury · A reason to notice more"] p {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="Maker’s workshop · Green, reindeer & jalebi"] {
+    width: min(100%, 820px) !important;
+    height: auto !important;
+    aspect-ratio: 652 / 480;
+    justify-self: center;
+  }
+
+  .design-canvas
+    [data-name="Maker’s workshop · Green, reindeer & jalebi"]
+    > [data-name="Frame"] {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .design-canvas [data-name="Story introduction"] {
+    display: grid !important;
+    height: auto !important;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    gap: clamp(32px, 6vw, 120px);
+  }
+
+  .design-canvas [data-name="Story introduction"] > * {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+  }
+
+  .design-canvas [data-name="The making · three illustrated steps"] {
+    display: grid !important;
+    width: 100% !important;
+    height: auto !important;
+    grid-template-columns: repeat(3, minmax(0, 432px));
+    justify-content: space-between;
+    gap: clamp(24px, 3vw, 56px);
+  }
+
+  .design-canvas [data-name="The making · three illustrated steps"] > * {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+  }
+
+  .design-canvas [data-name="Our three small beliefs"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 56px) !important;
+  }
+
+  .design-canvas [data-name="Our three small beliefs"] > *,
+  .design-canvas [data-name="Our three small beliefs"] > * > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="What feels like us"] > :nth-child(2) {
+    display: grid !important;
+    width: 100%;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    gap: clamp(32px, 6vw, 120px);
+  }
+
+  .design-canvas [data-name="What feels like us"] > :nth-child(2) > *,
+  .design-canvas [data-name="Enquiry-first shopping note"] > * {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .design-canvas [data-name="An invitation to be wonderfully different"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(380px, 1fr);
+    gap: clamp(40px, 6vw, 120px) !important;
+  }
+
+  .design-canvas [data-name="An invitation to be wonderfully different"] > *,
+  .design-canvas [data-name="An invitation to be wonderfully different"] > * > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="Our Pune story and candle questions"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: minmax(300px, 0.8fr) minmax(0, 2.2fr);
+    gap: clamp(48px, 7vw, 140px) !important;
+  }
+
+  .design-canvas [data-name="Candle FAQs · Answers shown in full"],
+  .design-canvas [data-name="Candle FAQs · Answers shown in full"] > *,
+  .design-canvas [data-name="Candle FAQs · Answers shown in full"] [data-name="FAQ separator"] {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .design-canvas [data-name="Catalogue heading and browsing help"],
+  .design-canvas [data-name="Story introduction"],
+  .design-canvas [data-name="What feels like us"] > :nth-child(2) {
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    gap: 32px !important;
+  }
+
+  .design-canvas [data-name="The making · three illustrated steps"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .design-canvas [data-name="The making · three illustrated steps"] > * {
+    width: 121.95% !important;
+    min-width: 0 !important;
+    transform: scale(0.82);
+    transform-origin: top left;
+  }
+
+  .design-canvas [data-name="Our Pune story and candle questions"] {
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.6fr);
+    gap: 40px !important;
+  }
+}
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .design-canvas [data-name="Inside the studio · illustrated craft story"] {
+    padding-right: clamp(64px, 4.45vw, 86px) !important;
+    padding-left: clamp(64px, 4.45vw, 86px) !important;
+  }
+}
+
+@media (min-width: 1920px) {
+  .design-canvas [data-name="Inside the studio · illustrated craft story"] {
+    padding-right: clamp(86px, 5vw, 128px) !important;
+    padding-left: clamp(86px, 5vw, 128px) !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .design-canvas .web-section {
+    padding-left: clamp(32px, 4vw, 56px);
+    padding-right: clamp(32px, 4vw, 56px);
+  }
+
+  .design-canvas [data-name="A whole workshop of oddities"],
+  .design-canvas [data-name="A point of view · Words and maker illustration"],
+  .design-canvas [data-name="A gift with a little more you"],
+  .design-canvas [data-name="Collection introduction"],
+  .design-canvas [data-name*="collection introduction"] {
+    grid-template-columns: minmax(300px, 0.95fr) minmax(400px, 1.05fr);
+    gap: clamp(28px, 3vw, 44px) !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .small-menu button:hover,
+  .small-collection-nav button:hover,
+  .small-footer button:hover {
+    color: #a34b42;
+  }
+
+  .small-menu-button:hover,
+  .small-collection-nav button:hover,
+  .small-sticky-buy button:hover {
+    border-color: #a34b42;
+  }
+}
+
+@media (forced-colors: active) {
+  .skip-link,
+  .floating-whatsapp-cta,
+  .small-button,
+  .small-menu-button,
+  .small-collection-nav button,
+  .small-sticky-buy button {
+    border: 2px solid ButtonText;
+  }
+
+  :where(a, button, [role="button"], [role="link"]):focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+}
+
+/* Homepage hero: replace the original 1440px absolute frame with an
+   intentional laptop-to-large-desktop composition. Mobile and tablet use the
+   dedicated small-screen experience instead. */
+@media (min-width: 1024px) {
+  .design-canvas
+    .web-page[data-name="Home · The curious workshop"]
+    > [data-name="Scrollable page"] {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"] {
+    display: grid !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 680px;
+    grid-template-columns: minmax(420px, 0.88fr) minmax(520px, 1.12fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(28px, 4vw, 80px);
+    row-gap: 12px;
+    align-items: center;
+    padding: clamp(42px, 4vw, 76px) clamp(32px, 4.45vw, 86px) 34px;
+    overflow: hidden;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    > [data-node-id="1:341"] {
+    position: relative !important;
+    inset: auto !important;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+    gap: clamp(26px, 3vw, 48px) !important;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    [data-name="Hero · Display headline and SEO H1"],
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    [class~="w-[620px]"] {
+    width: 100% !important;
+    max-width: 700px;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    [class~="text-[99px]"] {
+    font-size: clamp(68px, 6.2vw, 104px) !important;
+    white-space: normal !important;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    > [data-name^="Illustration"] {
+    position: relative !important;
+    inset: auto !important;
+    width: min(100%, 940px) !important;
+    height: auto !important;
+    aspect-ratio: 710 / 579;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    > [data-name^="Illustration"]
+    > :first-child {
+    width: 100% !important;
+    height: 90.65% !important;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    > [data-name^="Illustration"]
+    > :last-child {
+    top: 94% !important;
+    left: 46.3% !important;
+    height: 9% !important;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    > [data-node-id="1:352"] {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    > [data-node-id="1:356"],
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    > [data-node-id="1:357"] {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    grid-column: 2;
+    text-align: center;
+    transform: none !important;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    > [data-node-id="1:356"] {
+    align-self: end;
+    grid-row: 1;
+    margin-bottom: -18px;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    > [data-node-id="1:357"] {
+    grid-row: 2;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"] {
+    min-height: 620px;
+    grid-template-columns: minmax(390px, 0.9fr) minmax(460px, 1.1fr);
+    padding-inline: 32px;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    [class~="text-[99px]"] {
+    font-size: clamp(64px, 6.5vw, 78px) !important;
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    > [data-node-id="1:341"] {
+    gap: 24px !important;
+  }
+}
+
+@media (min-width: 1920px) {
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"] {
+    min-height: 780px;
+    grid-template-columns: minmax(600px, 0.82fr) minmax(800px, 1.18fr);
+    padding-inline: clamp(96px, 5vw, 128px);
+  }
+
+  .design-canvas
+    [data-name="Home · The curious workshop"]
+    [data-name="Christmas hero"]
+    [class~="text-[99px]"] {
+    font-size: clamp(104px, 5.4vw, 126px) !important;
+  }
+}
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #fff;
+  background: #111827;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+  transform: translateY(-150%);
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
+
+/* Responsive desktop contract
+   Generated Figma frames keep their approved visual language, but all page
+   shells, first-fold compositions and section headers share one gutter and
+   are allowed to shrink before the dedicated small-screen experience begins. */
+@media (min-width: 1024px) {
+  .design-canvas .web-page {
+    --mc-page-gutter: clamp(32px, 4.45vw, 86px);
+  }
+
+  .design-canvas .web-page > .web-section {
+    min-width: 0;
+    padding-right: var(--mc-page-gutter) !important;
+    padding-left: var(--mc-page-gutter) !important;
+  }
+
+  .design-canvas .web-page > [data-name^="Header"] {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .design-canvas
+    .web-page
+    > [data-name^="Header"]
+    > [data-name="Desktop navigation · Original wordmark"] {
+    gap: clamp(24px, 3vw, 56px);
+    padding-right: var(--mc-page-gutter) !important;
+    padding-left: var(--mc-page-gutter) !important;
+  }
+
+  .design-canvas .web-page > .web-section > *,
+  .design-canvas :where(
+      [data-name="Catalogue hero"],
+      [data-name="POV hero"],
+      [data-name="Gifting hero"],
+      [data-name="Collection hero"],
+      [data-name="Christmas hero"]
+    ) > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .design-canvas :where(
+      [data-name="Catalogue hero"],
+      [data-name="POV hero"],
+      [data-name="Gifting hero"],
+      [data-name="Collection hero"]
+    ) > :where(p, div),
+  .design-canvas
+    [data-name="Christmas · A little festive oddity"]
+    > [data-name="Christmas hero"]
+    > div {
+    width: 100% !important;
+  }
+
+  .design-canvas :where(
+      [data-name="A whole workshop of oddities"],
+      [data-name="A point of view · Words and maker illustration"],
+      [data-name="A gift with a little more you"],
+      [data-name*="Collection introduction"],
+      [data-name*="collection introduction"],
+      [data-name="Christmas story and candle scene"]
+    ) {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
+    gap: clamp(28px, 4vw, 72px) !important;
+    align-items: center;
+    overflow: visible !important;
+  }
+
+  .design-canvas :where(
+      [data-name="A whole workshop of oddities"],
+      [data-name="A point of view · Words and maker illustration"],
+      [data-name="A gift with a little more you"],
+      [data-name*="Collection introduction"],
+      [data-name*="collection introduction"],
+      [data-name="Christmas story and candle scene"]
+    ) > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .design-canvas :where(
+      [data-name="Catalogue hero"],
+      [data-name="POV hero"],
+      [data-name="Gifting hero"],
+      [data-name="Collection hero"]
+    ) [data-name="Hero · Display headline and SEO H1"],
+  .design-canvas :where(
+      [data-name="Catalogue hero"],
+      [data-name="POV hero"],
+      [data-name="Gifting hero"],
+      [data-name="Collection hero"]
+    ) [class~="w-[644px]"],
+  .design-canvas :where(
+      [data-name="Catalogue hero"],
+      [data-name="POV hero"],
+      [data-name="Gifting hero"],
+      [data-name="Collection hero"]
+    ) [class~="w-[620px]"],
+  .design-canvas :where(
+      [data-name="Catalogue hero"],
+      [data-name="POV hero"],
+      [data-name="Gifting hero"],
+      [data-name="Collection hero"]
+    ) [class~="w-[604px]"],
+  .design-canvas :where(
+      [data-name="Catalogue hero"],
+      [data-name="POV hero"],
+      [data-name="Gifting hero"],
+      [data-name="Collection hero"]
+    ) [class~="w-[600px]"],
+  .design-canvas
+    [data-name="Christmas · A little festive oddity"]
+    [data-name="Christmas introduction"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .design-canvas :where(
+      [data-name="Catalogue hero"],
+      [data-name="POV hero"],
+      [data-name="Gifting hero"],
+      [data-name="Collection hero"]
+    ) :where([class~="text-[82px]"], [class~="text-[80px]"]),
+  .design-canvas
+    [data-name="Christmas · A little festive oddity"]
+    [class~="text-[76px]"],
+  .design-canvas
+    [data-name="Gifting · Every kind of wonderful"]
+    [class~="text-[80px]"] {
+    font-size: clamp(56px, 5.7vw, 82px) !important;
+    line-height: 0.98 !important;
+  }
+
+  .design-canvas :where(
+      [data-name="Catalogue hero"],
+      [data-name="POV hero"],
+      [data-name="Gifting hero"],
+      [data-name="Collection hero"]
+    ) :where([class~="leading-[86px]"], [class~="leading-[84px]"]) {
+    line-height: 0.98 !important;
+  }
+
+  .design-canvas :where(
+      [data-name="Catalogue hero"],
+      [data-name="POV hero"],
+      [data-name="Gifting hero"],
+      [data-name="Collection hero"],
+      [data-name="Christmas hero"]
+    ) :where(img, [data-name*="photography" i], [data-name*="portrait" i]) {
+    max-width: 100%;
+  }
+
+  .design-canvas :where(
+      [data-name*="heading" i],
+      [data-name*="browsing help" i],
+      [data-name*="collection preview" i]
+    ) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .design-canvas :where(
+      [data-name="Collection heading"],
+      [data-name="Catalogue heading and browsing help"]
+    ),
+  .design-canvas [data-name="The Christmas drop"] > :first-child > :first-child {
+    flex-wrap: wrap;
+  }
+
+  .design-canvas [data-name="The Christmas drop"] {
+    box-sizing: border-box;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 48px var(--mc-page-gutter);
+  }
+
+  .design-canvas [data-name="The Christmas drop"] > :first-child {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .design-canvas
+    [data-name="The Christmas drop"]
+    > :first-child
+    > :first-child
+    > :first-child,
+  .design-canvas
+    [data-name="The Christmas drop"]
+    > :first-child
+    > :first-child
+    > :first-child
+    > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="The Christmas drop"] [class~="w-[1020px]"] {
+    width: min(100%, 1020px) !important;
+  }
+
+  .design-canvas [data-name="Christmas drop · Compact collection preview"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .design-canvas
+    .web-page[data-name="Home · The curious workshop"]
+    > [data-name="Scrollable page"] {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .design-canvas [data-name="Best sellers"] {
+    padding-right: var(--mc-page-gutter) !important;
+    padding-left: var(--mc-page-gutter) !important;
+  }
+
+  .design-canvas [data-name="Best sellers"] > *,
+  .design-canvas [data-name="Best sellers"] > * > *,
+  .design-canvas [data-name="Best sellers"] [class~="w-[1300px]"],
+  .design-canvas [data-name="Best sellers"] [class~="w-[1348px]"],
+  .design-canvas [data-name="Best sellers"] [class~="w-[1120px]"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="Best sellers · Heading and See all"] {
+    flex-wrap: wrap;
+  }
+
+  .design-canvas [data-name="How to order"] {
+    padding-right: var(--mc-page-gutter) !important;
+    padding-left: var(--mc-page-gutter) !important;
+  }
+
+  .design-canvas [data-name="How to order"] > :first-child > *,
+  .design-canvas [data-name="How to order"] [class~="w-[1120px]"] {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .design-canvas [data-name="How to order"] > :nth-child(2) {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+    gap: clamp(32px, 5vw, 80px);
+  }
+
+  .design-canvas [data-name="How to order"] > :nth-child(2) > *,
+  .design-canvas
+    [data-name="How to order"]
+    [data-name="Supplied wax-making illustration · complete composition"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .design-canvas
+    [data-name="How to order"]
+    [data-name="Supplied wax-making illustration · complete composition"] {
+    height: auto !important;
+    aspect-ratio: 893 / 571;
+  }
+
+  .design-canvas [data-name="How to order"] [class~="w-[420px]"] {
+    width: 100% !important;
+  }
+
+  .design-canvas [data-name="Brand story & candle FAQs"] {
+    padding-right: var(--mc-page-gutter) !important;
+    padding-left: var(--mc-page-gutter) !important;
+  }
+
+  .design-canvas [data-name="Candle FAQs · Answers shown in full"] :where(
+      [class~="w-[832px]"],
+      [class~="w-[792px]"]
+    ) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .design-canvas
+    [data-name="Candle FAQs · Answers shown in full"]
+    [data-name^="Question ·"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 24px;
+  }
+
+  .design-canvas [data-name="Second-row teaser · Fade and collection CTA"] {
+    right: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .design-canvas .web-page {
+    --mc-page-gutter: 32px;
+  }
+
+  .design-canvas :where(
+      [data-name="A whole workshop of oddities"],
+      [data-name="A point of view · Words and maker illustration"],
+      [data-name="A gift with a little more you"],
+      [data-name*="Collection introduction"],
+      [data-name*="collection introduction"],
+      [data-name="Christmas story and candle scene"]
+    ) {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr) !important;
+    gap: 28px !important;
+  }
+
+  .design-canvas [data-name="The Christmas drop"] {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .design-canvas .web-page {
+    --mc-page-gutter: clamp(48px, 4.45vw, 72px);
+  }
+}
+
+@media (min-width: 1600px) {
+  .design-canvas .web-page {
+    --mc-page-gutter: clamp(72px, 5vw, 120px);
+  }
+
+  .design-canvas :where(
+      [data-name="A whole workshop of oddities"],
+      [data-name="A point of view · Words and maker illustration"],
+      [data-name="A gift with a little more you"],
+      [data-name*="Collection introduction"],
+      [data-name*="collection introduction"],
+      [data-name="Christmas story and candle scene"]
+    ) {
+    grid-template-columns: minmax(460px, 0.9fr) minmax(620px, 1.1fr) !important;
+    gap: clamp(64px, 5vw, 104px) !important;
+  }
+}

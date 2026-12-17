@@ -1,0 +1,10 @@
+{
+  "description": "Explore Melt Culture’s premium handcrafted gifts through an editorial shopping experience that makes discovering thoughtful, beautifully presented products easy.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

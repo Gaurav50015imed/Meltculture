@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets: never commit real Razorpay / Payload keys
+.env
+.env.*
+!.env.example
+
+# local databases and uploads
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+/media/
+
+# misc
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*
+.vscode/
+.idea/
